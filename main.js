@@ -1,30 +1,37 @@
-(() => {
+(function () {
   const drawer = document.getElementById("mobileDrawer");
   const openBtn = document.getElementById("menuOpenBtn");
   const closeBtn = document.getElementById("menuCloseBtn");
 
-  function setDrawerState(open) {
-    if (!drawer) return;
+  if (!drawer) return;
+
+  function setDrawer(open) {
     drawer.classList.toggle("is-open", open);
     drawer.setAttribute("aria-hidden", String(!open));
     document.body.style.overflow = open ? "hidden" : "";
   }
 
-  openBtn?.addEventListener("click", () => setDrawerState(true));
-  closeBtn?.addEventListener("click", () => setDrawerState(false));
+  if (openBtn) {
+    openBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      setDrawer(true);
+    });
+  }
 
-  drawer?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setDrawerState(false));
+  if (closeBtn) {
+    closeBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      setDrawer(false);
+    });
+  }
+
+  drawer.addEventListener("click", (e) => {
+    if (e.target === drawer || e.target.closest("a")) {
+      setDrawer(false);
+    }
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setDrawerState(false);
-  });
-
-  // Highlight active page link automatically
-  const currentPath = window.location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav-links a").forEach((link) => {
-    const href = link.getAttribute("href");
-    if (href === currentPath) link.classList.add("is-active");
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setDrawer(false);
   });
 })();
