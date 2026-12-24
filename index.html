@@ -1,367 +1,211 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Glow Guide Beauty — Simple, honest care for Hair, Face & Body</title>
-  <meta name="description" content="Simple, honest care for Hair, Face & Body. A modern editorial beauty magazine and practical skincare, haircare, and bodycare guide." />
-
-  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <title>The Glow Guide Beauty — Simple, honest care for Hair, Face &amp; Body</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Brand Configuration -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ivory: '#FAF8F5',
-            beige: '#F1ECE4',
-            sage: '#6B7D6A',
-            'sage-dark': '#556654',
-            charcoal: '#242321',
-            muted: '#66625C',
-            hairline: '#E2DCD2',
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          letterSpacing: {
-            editorial: '0.18em',
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Custom Editorial Styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
   <style>
-    body {
-      background-color: #FAF8F5;
-      color: #242321;
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    h1, h2, h3, h4, .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-
-    /* Subtle editorial image zoom */
-    .editorial-img-wrap {
-      overflow: hidden;
-    }
-    .editorial-img-wrap img {
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .editorial-card:hover .editorial-img-wrap img {
-      transform: scale(1.04);
-    }
-
-    /* Hairline link underline animation */
-    .link-underline {
-      position: relative;
-      display: inline-block;
-    }
-    .link-underline::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 100%;
-      height: 1px;
-      background-color: currentColor;
-      transform: scaleX(1);
-      transform-origin: right;
-      transition: transform 0.35s ease;
-    }
-    .link-underline:hover::after {
-      transform: scaleX(0);
-    }
-
-    /* Custom subtle scrollbar for reader drawer */
-    .drawer-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .drawer-scroll::-webkit-scrollbar-track {
-      background: #FAF8F5;
-    }
-    .drawer-scroll::-webkit-scrollbar-thumb {
-      background: #D5CEC2;
-      border-radius: 9999px;
-    }
-
-    /* Hide scrollbar for horizontal filter tabs on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .hero-title { font-size: clamp(2.5rem, 6vw, 4.3rem); line-height: 1.04; margin: 0 0 14px; font-weight: 500; }
+    .hero-title em { font-style: italic; color: var(--sage-hover); }
+    .hero-lead { color: var(--muted); font-size: 1.05rem; max-width: 58ch; margin: 0 0 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--charcoal); text-decoration: none; font-weight: 500; background: var(--surface-elevated); }
+    .hero-card { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px; }
+    .hero-card-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-hover); font-weight: 600; }
+    .hero-card h2 { font-family: var(--font-serif); font-size: 1.9rem; margin: 8px 0 10px; font-weight: 500; }
+    .hero-card p { margin: 0; color: var(--muted); }
+    .cat-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 22px; }
+    .cat-card { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .cat-card h3 { font-family: var(--font-serif); font-size: 1.75rem; margin: 0 0 6px; font-weight: 500; }
+    .cat-card p { margin: 0; color: var(--muted); }
+    .cat-link { color: var(--sage-hover); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+    .info-box { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; }
+    .info-box h3 { font-family: var(--font-serif); font-size: 1.45rem; margin: 0 0 8px; font-weight: 500; }
+    .info-box p { margin: 0; color: var(--muted); }
+    .newsletter-box { background: var(--surface-beige); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 30px; }
+    .newsletter-form { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .newsletter-form input { flex: 1 1 240px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-ivory); color: var(--charcoal); font-family: inherit; }
+    .note-box { background: var(--surface-elevated); border-left: 3px solid var(--sage); padding: 12px 16px; border-radius: var(--radius-sm); margin-top: 14px; color: var(--muted); }
+    @media (min-width: 820px) {
+      .hero-grid { grid-template-columns: 1.35fr 0.85fr; }
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
+      .info-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
-<body class="bg-ivory text-charcoal selection:bg-sage/20 selection:text-charcoal overflow-x-hidden">
-
-  <!-- ==================== 1. STICKY MINIMAL HEADER ==================== -->
-  <header id="site-header" class="sticky top-0 z-40 w-full bg-ivory/90 backdrop-blur-md border-b border-hairline transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
-
-      <!-- Left: Custom Brand Logo -->
-      <a href="#top" class="flex items-center gap-3 group focus:outline-none" aria-label="The Glow Guide Beauty Home">
-        <!-- Minimalist Fine-Line Sage Green Botanical Droplet / Glow Icon -->
-        <svg class="w-8 h-8 text-sage shrink-0 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M18 4.5C18 4.5 9.5 14.2 9.5 21.5C9.5 26.1944 13.3056 30 18 30C22.6944 30 26.5 26.1944 26.5 21.5C26.5 14.2 18 4.5 18 4.5Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 11.5V27" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
-          <path d="M18 19.5C16.2 18.2 14.5 17.5 13 17.2" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
-          <path d="M18 22.8C19.8 21.5 21.5 20.8 23 20.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
-          <circle cx="18" cy="33" r="1" fill="currentColor" opacity="0.8"/>
-        </svg>
-        <div class="flex flex-col leading-none">
-          <span class="font-sans text-[11px] sm:text-xs font-semibold tracking-editorial text-charcoal uppercase">The Glow Guide</span>
-          <span class="font-serif italic text-[13px] sm:text-sm text-sage mt-0.5 tracking-wide">beauty</span>
-        </div>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="./index.html" aria-label="The Glow Guide Beauty Home">
+        <span class="brand-wordmark">
+          <span class="brand-title">The Glow Guide</span>
+          <span class="brand-sub">beauty</span>
+        </span>
       </a>
-
-      <!-- Center: Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide text-charcoal/85" aria-label="Primary Navigation">
-        <button onclick="filterAndScroll('Hair')" class="hover:text-sage transition-colors py-1">Hair</button>
-        <button onclick="filterAndScroll('Face')" class="hover:text-sage transition-colors py-1">Face</button>
-        <button onclick="filterAndScroll('Body')" class="hover:text-sage transition-colors py-1">Body</button>
-        <a href="#articles" class="hover:text-sage transition-colors py-1">Guides</a>
-        <button onclick="openInfoModal('about')" class="hover:text-sage transition-colors py-1">About</button>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="is-active">Home</a>
+        <a href="./hair.html">Hair</a>
+        <a href="./face.html">Face</a>
+        <a href="./body.html">Body</a>
+        <a href="./about.html">About</a>
       </nav>
-
-      <!-- Right: Search Toggle + Subscribe Button + Mobile Menu Trigger -->
-      <div class="flex items-center gap-3 sm:gap-4">
-        <button id="search-toggle-btn" onclick="toggleSearchBar()" class="p-2 text-charcoal/80 hover:text-sage transition-colors rounded-full hover:bg-beige" aria-label="Toggle search">
-          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
-          </svg>
-        </button>
-
-        <a href="#newsletter" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-sage text-ivory text-xs font-medium tracking-wider uppercase hover:bg-sage-dark transition-colors shadow-sm">
-          Subscribe
-        </a>
-
-        <!-- Mobile Hamburger Button -->
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 text-charcoal hover:text-sage transition-colors rounded-full hover:bg-beige" aria-label="Open menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Expandable Search Bar -->
-    <div id="search-bar" class="hidden border-t border-hairline bg-ivory">
-      <div class="max-w-3xl mx-auto px-5 sm:px-8 py-4 flex items-center gap-3">
-        <svg class="w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
-        </svg>
-        <input
-          id="search-input"
-          type="text"
-          placeholder="Search skincare, hair rituals, ingredients, or guides..."
-          class="w-full bg-transparent text-sm text-charcoal placeholder:text-muted/80 focus:outline-none"
-          oninput="handleSearch(this.value)"
-        />
-        <button onclick="clearSearch()" class="text-xs uppercase tracking-wider text-muted hover:text-charcoal">Clear</button>
+      <div class="header-actions">
+        <a class="btn-primary" href="#newsletter">Subscribe</a>
+        <button id="menuOpenBtn" class="icon-btn menu-toggle" type="button" aria-label="Open menu">☰</button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div id="mobile-menu" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-charcoal/40 backdrop-blur-xs" onclick="toggleMobileMenu()"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-full max-w-xs bg-ivory shadow-2xl border-l border-hairline flex flex-col justify-between p-6">
-      <div>
-        <div class="flex items-center justify-between pb-6 border-b border-hairline">
-          <span class="font-sans text-[11px] font-semibold tracking-editorial uppercase">The Glow Guide</span>
-          <button onclick="toggleMobileMenu()" class="p-2 text-muted hover:text-charcoal" aria-label="Close menu">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"></path>
-            </svg>
-          </button>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <button id="menuCloseBtn" class="icon-btn" type="button" aria-label="Close menu" style="align-self:flex-end;">✕</button>
+    <a href="./index.html">Home</a>
+    <a href="./hair.html">Hair</a>
+    <a href="./face.html">Face</a>
+    <a href="./body.html">Body</a>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+  </aside>
+
+  <main>
+    <section class="section-pad" style="border-bottom: 1px solid var(--border);">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Volume 01 • Editorial Beauty Guide</div>
+          <h1 class="heading-serif hero-title">Simple, <em>honest</em> care for Hair, Face &amp; Body.</h1>
+          <p class="hero-lead">
+            Structured, non-diagnostic guides covering triggers, barrier-friendly ingredients, realistic timelines, and dermatologist escalation cues across 19 focused topic pages.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#categories">Explore Guides</a>
+            <a class="btn-secondary" href="./about.html">Editorial Standards</a>
+          </div>
         </div>
-
-        <nav class="flex flex-col gap-5 mt-8 text-2xl font-serif text-charcoal">
-          <button onclick="filterAndScroll('Hair'); toggleMobileMenu();" class="text-left hover:text-sage transition-colors">Hair</button>
-          <button onclick="filterAndScroll('Face'); toggleMobileMenu();" class="text-left hover:text-sage transition-colors">Face</button>
-          <button onclick="filterAndScroll('Body'); toggleMobileMenu();" class="text-left hover:text-sage transition-colors">Body</button>
-          <a href="#articles" onclick="toggleMobileMenu()" class="hover:text-sage transition-colors">All Guides</a>
-          <div class="h-px bg-hairline my-2"></div>
-          <button onclick="openInfoModal('about'); toggleMobileMenu();" class="text-left text-lg font-sans font-normal text-muted hover:text-charcoal">About</button>
-          <button onclick="openInfoModal('philosophy'); toggleMobileMenu();" class="text-left text-lg font-sans font-normal text-muted hover:text-charcoal">Our Philosophy</button>
-          <button onclick="openInfoModal('disclosure'); toggleMobileMenu();" class="text-left text-lg font-sans font-normal text-muted hover:text-charcoal">Editorial Disclosure</button>
-        </nav>
+        <div class="hero-card">
+          <div class="hero-card-label">Featured Ritual</div>
+          <h2>Building a calm, barrier-first routine.</h2>
+          <p>Start with gentle cleansing, match actives to one concern at a time, and protect daily progress with consistent hydration and sun care.</p>
+        </div>
       </div>
+    </section>
 
-      <div class="pt-6 border-t border-hairline">
-        <a href="#newsletter" onclick="toggleMobileMenu()" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-sage text-ivory text-xs font-medium tracking-wider uppercase hover:bg-sage-dark transition-colors">
-          Subscribe Weekly
-        </a>
-        <p class="text-[11px] text-muted text-center mt-4">theglowguidebeauty.com</p>
+    <section id="categories" class="section-pad">
+      <div class="container">
+        <div class="eyebrow">Core Hubs</div>
+        <h2 class="heading-serif" style="font-size: clamp(2rem, 4vw, 3rem); margin: 0;">Three main care categories</h2>
+        <div class="cat-grid">
+          <article class="cat-card">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 6px;">Category 01 • 7 Guides</div>
+              <h3>Hair Care</h3>
+              <p>Hair fall, dandruff, frizzy/dry hair, split ends, scalp pimples, grey/white hair, and oily scalp.</p>
+            </div>
+            <a class="cat-link" href="./hair.html">Open Hair Hub →</a>
+          </article>
+
+          <article class="cat-card">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 6px;">Category 02 • 6 Guides</div>
+              <h3>Face Care</h3>
+              <p>Acne breakouts, dark spots &amp; hyperpigmentation, oily skin, dry skin, sensitive skin, and dark circles.</p>
+            </div>
+            <a class="cat-link" href="./face.html">Open Face Hub →</a>
+          </article>
+
+          <article class="cat-card">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 6px;">Category 03 • 6 Guides</div>
+              <h3>Body Care</h3>
+              <p>Body acne, strawberry skin, dry body skin, underarm darkening, ingrown hairs, and sun tanning.</p>
+            </div>
+            <a class="cat-link" href="./body.html">Open Body Hub →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="padding-top: 0;">
+      <div class="container">
+        <div class="eyebrow">How It Works</div>
+        <h2 class="heading-serif" style="font-size: clamp(1.9rem, 3.8vw, 2.8rem); margin: 0;">Learn, understand, take informed next steps</h2>
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>1. Learn</h3>
+            <p>Identify patterns across common causes, texture cues, and everyday friction or climate triggers.</p>
+          </div>
+          <div class="info-box">
+            <h3>2. Understand</h3>
+            <p>Compare helpful ingredients against habits to avoid so routines stay calm and sustainable.</p>
+          </div>
+          <div class="info-box">
+            <h3>3. Take Next Steps</h3>
+            <p>Use self-checks and clear dermatologist escalation notes to decide when clinical care is warranted.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="section-pad" style="padding-top: 0;">
+      <div class="container">
+        <div class="newsletter-box">
+          <div class="eyebrow" style="margin-bottom: 6px;">Editorial Notes</div>
+          <h2 class="heading-serif" style="font-size: 2rem; margin: 0;">Get calm routine updates</h2>
+          <p style="color: var(--muted); margin: 8px 0 0;">Occasional notes on new guides, ingredient breakdowns, and seasonal barrier adjustments.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('subStatus').style.display='block';">
+            <input type="email" required placeholder="Enter your email address" aria-label="Email address" />
+            <button class="btn-primary" type="submit">Join List</button>
+          </form>
+          <div id="subStatus" class="note-box" style="display:none;">
+            Connect this form to your email provider endpoint before collecting live subscribers.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-title">The Glow Guide Beauty</div>
+          <p style="color: var(--muted); margin: 8px 0 0;">Simple, honest care for Hair, Face &amp; Body.</p>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Categories</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./hair.html" style="color:inherit; text-decoration:none;">Hair</a>
+            <a href="./face.html" style="color:inherit; text-decoration:none;">Face</a>
+            <a href="./body.html" style="color:inherit; text-decoration:none;">Body</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Editorial</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./about.html" style="color:inherit; text-decoration:none;">About</a>
+            <a href="./contact.html" style="color:inherit; text-decoration:none;">Contact</a>
+            <a href="./privacy-policy.html" style="color:inherit; text-decoration:none;">Privacy Policy</a>
+            <a href="./terms-of-use.html" style="color:inherit; text-decoration:none;">Terms of Use</a>
+            <a href="./disclaimer.html" style="color:inherit; text-decoration:none;">Disclaimer</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Domain</div>
+          <span style="color: var(--muted);">theglowguidebeauty.com</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© The Glow Guide Beauty. All rights reserved.</span>
+        <span>Editorial Care Archive</span>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <!-- ==================== 2. EDITORIAL HERO SECTION ==================== -->
-  <main id="top">
-    <section class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-16 lg:pt-16 lg:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-
-        <!-- Left Editorial Copy -->
-        <div class="lg:col-span-6 space-y-6 lg:space-y-8 order-2 lg:order-1">
-          <div class="inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.2em] text-sage">
-            <span class="w-6 h-px bg-sage"></span>
-            <span>Volume 01 &bull; Editorial Beauty Guide</span>
-          </div>
-
-          <h1 class="font-serif text-[2.75rem] sm:text-6xl lg:text-[4.25rem] leading-[1.06] font-normal text-charcoal tracking-tight">
-            Simple, <span class="italic text-sage">honest</span> care for Hair, Face &amp; Body.
-          </h1>
-
-          <p class="text-muted text-base sm:text-lg leading-relaxed max-w-xl">
-            Quiet routines, ingredient clarity, and practical rituals designed to help you care for your skin, hair, and body—without the clutter or twelve-step hype.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-6 pt-2">
-            <a href="#articles" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-sage text-ivory text-xs sm:text-[13px] font-medium tracking-wider uppercase hover:bg-sage-dark transition-all duration-300 shadow-sm hover:shadow">
-              Explore Guides
-            </a>
-            <button onclick="openInfoModal('philosophy')" class="link-underline text-sm font-medium text-charcoal hover:text-sage transition-colors py-1">
-              Our Philosophy
-            </button>
-          </div>
-
-          <!-- Subtle Trust Metrics Bar -->
-          <div class="grid grid-cols-3 gap-4 pt-8 border-t border-hairline max-w-md">
-            <div>
-              <p class="font-serif text-2xl text-charcoal">Hair &middot; Face</p>
-              <p class="text-[11px] uppercase tracking-wider text-muted mt-0.5">&amp; Body Care</p>
-            </div>
-            <div>
-              <p class="font-serif text-2xl text-charcoal">Science</p>
-              <p class="text-[11px] uppercase tracking-wider text-muted mt-0.5">Backed Notes</p>
-            </div>
-            <div>
-              <p class="font-serif text-2xl text-charcoal">Zero Fluff</p>
-              <p class="text-[11px] uppercase tracking-wider text-muted mt-0.5">Honest Guides</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Editorial Photography -->
-        <div class="lg:col-span-6 order-1 lg:order-2">
-          <div class="relative rounded-2xl overflow-hidden bg-beige border border-hairline/80 shadow-[0_20px_50px_-20px_rgba(36,35,33,0.12)]">
-            <img
-              src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1200&q=85"
-              alt="Minimalist skincare ritual bottles in warm natural sunlight"
-              class="w-full h-[360px] sm:h-[460px] lg:h-[560px] object-cover object-center"
-              onerror="this.src='https://placehold.co/900x1100/F1ECE4/6B7D6A?text=The+Glow+Guide+Beauty'"
-            />
-            <!-- Subtle Editorial Caption Overlay -->
-            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto bg-ivory/90 backdrop-blur-sm border border-hairline rounded-xl px-4 py-3 max-w-xs">
-              <p class="text-[10px] uppercase tracking-[0.18em] text-sage font-medium">Featured Ritual</p>
-              <p class="font-serif text-lg text-charcoal leading-snug mt-0.5">Building a calm, barrier-first morning routine.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== 3. CATEGORY TRIO (HAIR / FACE / BODY) ==================== -->
-    <section id="categories" class="border-t border-hairline bg-beige/45">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 lg:mb-12">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-sage font-medium mb-2">Explore By Ritual</p>
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-charcoal">Three pillars of honest care</h2>
-          </div>
-          <p class="text-sm text-muted max-w-sm">Select a category to filter our practical guides, ingredient breakdowns, and seasonal routines.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Hair Card -->
-          <button onclick="filterAndScroll('Hair')" class="editorial-card group text-left rounded-2xl overflow-hidden bg-ivory border border-hairline transition-all duration-300 hover:border-sage/50 focus:outline-none">
-            <div class="editorial-img-wrap h-72 sm:h-80 w-full bg-beige">
-              <img
-                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
-                alt="Healthy natural haircare editorial"
-                class="w-full h-full object-cover"
-                onerror="this.src='https://placehold.co/600x800/F1ECE4/6B7D6A?text=Hair+Care'"
-              />
-            </div>
-            <div class="p-6 flex items-end justify-between gap-4">
-              <div>
-                <span class="text-[11px] uppercase tracking-[0.18em] text-sage font-medium">01 &bull; Category</span>
-                <h3 class="font-serif text-3xl text-charcoal mt-1 group-hover:text-sage transition-colors">Hair</h3>
-                <p class="text-sm text-muted mt-1.5 leading-relaxed">Scalp health, gentle cleansing, and natural shine without heavy buildup.</p>
-              </div>
-              <span class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center shrink-0 text-charcoal group-hover:bg-sage group-hover:text-ivory group-hover:border-sage transition-colors">
-                &rarr;
-              </span>
-            </div>
-          </button>
-
-          <!-- Face Card -->
-          <button onclick="filterAndScroll('Face')" class="editorial-card group text-left rounded-2xl overflow-hidden bg-ivory border border-hairline transition-all duration-300 hover:border-sage/50 focus:outline-none">
-            <div class="editorial-img-wrap h-72 sm:h-80 w-full bg-beige">
-              <img
-                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80"
-                alt="Calm skincare face ritual"
-                class="w-full h-full object-cover"
-                onerror="this.src='https://placehold.co/600x800/F1ECE4/6B7D6A?text=Face+Care'"
-              />
-            </div>
-            <div class="p-6 flex items-end justify-between gap-4">
-              <div>
-                <span class="text-[11px] uppercase tracking-[0.18em] text-sage font-medium">02 &bull; Category</span>
-                <h3 class="font-serif text-3xl text-charcoal mt-1 group-hover:text-sage transition-colors">Face</h3>
-                <p class="text-sm text-muted mt-1.5 leading-relaxed">Barrier repair, daily SPF habits, and clear guides to active ingredients.</p>
-              </div>
-              <span class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center shrink-0 text-charcoal group-hover:bg-sage group-hover:text-ivory group-hover:border-sage transition-colors">
-                &rarr;
-              </span>
-            </div>
-          </button>
-
-          <!-- Body Card -->
-          <button onclick="filterAndScroll('Body')" class="editorial-card group text-left rounded-2xl overflow-hidden bg-ivory border border-hairline transition-all duration-300 hover:border-sage/50 focus:outline-none">
-            <div class="editorial-img-wrap h-72 sm:h-80 w-full bg-beige">
-              <img
-                src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80"
-                alt="Minimalist body care oils and hydration"
-                class="w-full h-full object-cover"
-                onerror="this.src='https://placehold.co/600x800/F1ECE4/6B7D6A?text=Body+Care'"
-              />
-            </div>
-            <div class="p-6 flex items-end justify-between gap-4">
-              <div>
-                <span class="text-[11px] uppercase tracking-[0.18em] text-sage font-medium">03 &bull; Category</span>
-                <h3 class="font-serif text-3xl text-charcoal mt-1 group-hover:text-sage transition-colors">Body</h3>
-                <p class="text-sm text-muted mt-1.5 leading-relaxed">Deep hydration, thoughtful exfoliation, and everyday softness rituals.</p>
-              </div>
-              <span class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center shrink-0 text-charcoal group-hover:bg-sage group-hover:text-ivory group-hover:border-sage transition-colors">
-                &rarr;
-              </span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. EXPLORE BLOG & ARTICLES GRID ==================== -->
-    <section id="articles" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
-      <div class="fl
+  <script src="./main.js" defer></script>
+</body>
+</html>
