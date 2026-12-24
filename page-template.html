@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Glow Guide Beauty — Simple, honest care for Hair, Face &amp; Body.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="./index.html" aria-label="The Glow Guide Beauty Home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3C16 3 7 12.2 7 19.2C7 24.4 11 28.5 16 28.5C21 28.5 25 24.4 25 19.2C25 12.2 16 3 16 3Z" stroke="#6B7D6A" stroke-width="1.6" />
+          <path d="M16 11V24M16 18L12.5 15.5M16 20.5L19.5 18" stroke="#6B7D6A" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title">The Glow Guide</span>
+          <span class="brand-sub">beauty</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./hair.html">Hair</a>
+        <a href="./face.html">Face</a>
+        <a href="./body.html">Body</a>
+        <a href="./about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-primary" href="#newsletter">Subscribe</a>
+        <button id="menuOpenBtn" class="icon-btn menu-toggle" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <button id="menuCloseBtn" class="icon-btn" type="button" aria-label="Close menu" style="align-self:flex-end;">✕</button>
+    <a href="./index.html">Home</a>
+    <a href="./hair.html">Hair</a>
+    <a href="./face.html">Face</a>
+    <a href="./body.html">Body</a>
+    <a href="./about.html">About</a>
+  </aside>
+
+  <main class="section-pad">
+    <div class="container">
+      <h1 class="heading-serif" style="font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 12px;">
+        Simple, honest care for Hair, Face &amp; Body.
+      </h1>
+      <p style="color: var(--muted); max-width: 60ch; margin: 0;">
+        Phase 1 foundation shell connected to shared styles and navigation.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-title">The Glow Guide Beauty</div>
+          <p style="color: var(--muted); margin: 8px 0 0;">Simple, honest care for Hair, Face &amp; Body.</p>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Categories</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./hair.html" style="color:inherit; text-decoration:none;">Hair</a>
+            <a href="./face.html" style="color:inherit; text-decoration:none;">Face</a>
+            <a href="./body.html" style="color:inherit; text-decoration:none;">Body</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Editorial</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./about.html" style="color:inherit; text-decoration:none;">About</a>
+            <a href="./index.html" style="color:inherit; text-decoration:none;">Homepage</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Domain</div>
+          <span style="color: var(--muted);">theglowguidebeauty.com</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© The Glow Guide Beauty. All rights reserved.</span>
+        <span>Editorial Care Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
