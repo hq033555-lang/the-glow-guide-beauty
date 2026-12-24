@@ -102,7 +102,7 @@
       position: relative;
       overflow: hidden;
       border-radius: 6px;
-      background: var(--ed-stone);
+      background: linear-gradient(155deg, #ECE5DA 0%, #D7CFC2 55%, #C4B9A9 100%);
       border: 1px solid var(--ed-hairline);
       min-height: 320px;
       display: flex;
@@ -119,13 +119,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      color: transparent;
+      font-size: 0;
     }
 
     .ed-plate::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(36, 35, 33, 0.72) 0%, rgba(36, 35, 33, 0.16) 55%, rgba(36, 35, 33, 0) 100%);
+      background: linear-gradient(to top, rgba(36, 35, 33, 0.72) 0%, rgba(36, 35, 33, 0.18) 58%, rgba(36, 35, 33, 0) 100%);
     }
 
     .ed-plate-caption {
@@ -137,7 +139,7 @@
     }
 
     .ed-plate-caption .ed-eyebrow {
-      color: rgba(250, 248, 245, 0.82);
+      color: rgba(250, 248, 245, 0.84);
     }
 
     .ed-plate-caption h2 {
@@ -152,7 +154,7 @@
       margin: 0;
       font-size: 0.9rem;
       line-height: 1.55;
-      color: rgba(250, 248, 245, 0.9);
+      color: rgba(250, 248, 245, 0.92);
     }
 
     .ed-section {
@@ -192,10 +194,11 @@
     }
 
     .ed-hub-frame {
+      position: relative;
       aspect-ratio: 4 / 5;
       border-radius: 6px;
       overflow: hidden;
-      background: var(--ed-beige);
+      background: linear-gradient(160deg, #F1ECE4 0%, #DFD7C8 100%);
       border: 1px solid var(--ed-hairline);
     }
 
@@ -204,6 +207,8 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      color: transparent;
+      font-size: 0;
     }
 
     .ed-hub-card h3 {
@@ -235,10 +240,11 @@
     }
 
     .ed-article-thumb {
+      position: relative;
       aspect-ratio: 4 / 3;
       border-radius: 6px;
       overflow: hidden;
-      background: var(--ed-beige);
+      background: linear-gradient(160deg, #EAE3D7 0%, #D4CABB 100%);
       border: 1px solid var(--ed-hairline);
     }
 
@@ -247,6 +253,8 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      color: transparent;
+      font-size: 0;
     }
 
     .ed-article h3 {
@@ -401,7 +409,7 @@
 
         <div class="ed-bento">
           <article class="ed-plate ed-plate--lead">
-            <img src="./assets/editorial-hero.jpg" alt="Calm barrier-first skincare ritual on warm stone" />
+            <img src="./assets/editorial-hero.jpg" alt="Calm barrier-first skincare ritual on warm stone" onerror="this.remove();" />
             <div class="ed-plate-caption">
               <div class="ed-eyebrow">Volume 01 • Barrier Notes</div>
               <h2>Notes on skin, science &amp; unhurried ritual.</h2>
@@ -410,7 +418,7 @@
           </article>
 
           <article class="ed-plate">
-            <img src="./assets/textures-study.jpg" alt="Botanical emulsions and hydrating textures" />
+            <img src="./assets/textures-study.jpg" alt="Botanical emulsions and hydrating textures" onerror="this.remove();" />
             <div class="ed-plate-caption">
               <div class="ed-eyebrow">Ingredient Index</div>
               <h2>Active pairings without the noise.</h2>
@@ -434,7 +442,7 @@
         <div class="ed-hub-grid">
           <a class="ed-hub-card" href="./hair.html">
             <div class="ed-hub-frame">
-              <img src="./assets/hair-hub.jpg" alt="Glossy hair and scalp ritual editorial study" />
+              <img src="./assets/hair-hub.jpg" alt="Glossy hair and scalp ritual editorial study" onerror="this.remove();" />
             </div>
             <div>
               <div class="ed-eyebrow">01 • 7 Guides</div>
@@ -445,7 +453,7 @@
 
           <a class="ed-hub-card" href="./face.html">
             <div class="ed-hub-frame">
-              <img src="./assets/face-hub.jpg" alt="Close-up editorial portrait highlighting healthy skin barrier" />
+              <img src="./assets/face-hub.jpg" alt="Close-up editorial portrait highlighting healthy skin barrier" onerror="this.remove();" />
             </div>
             <div>
               <div class="ed-eyebrow">02 • 6 Guides</div>
@@ -456,7 +464,7 @@
 
           <a class="ed-hub-card" href="./body.html">
             <div class="ed-hub-frame">
-              <img src="./assets/body-hub.jpg" alt="Sunlit body care hydration and texture study" />
+              <img src="./assets/body-hub.jpg" alt="Sunlit body care hydration and texture study" onerror="this.remove();" />
             </div>
             <div>
               <div class="ed-eyebrow">03 • 6 Guides</div>
@@ -481,7 +489,7 @@
         <div class="ed-journal-grid">
           <a class="ed-article" href="./dry-skin.html">
             <div class="ed-article-thumb">
-              <img src="./assets/journal-hydration.jpg" alt="Hydrated skin droplet macro study" />
+              <img src="./assets/journal-hydration.jpg" alt="Hydrated skin droplet macro study" onerror="this.remove();" />
             </div>
             <div>
               <div class="ed-eyebrow">Hydration • 5 Min Read</div>
@@ -492,7 +500,7 @@
 
           <a class="ed-article" href="./body-acne.html">
             <div class="ed-article-thumb">
-              <img src="./assets/journal-ritual.jpg" alt="Evening skincare and recovery objects" />
+              <img src="./assets/journal-ritual.jpg" alt="Evening skincare and recovery objects" onerror="this.remove();" />
             </div>
             <div>
               <div class="ed-eyebrow">Ritual • 6 Min Read</div>
@@ -503,7 +511,7 @@
 
           <a class="ed-article" href="./sun-tanning.html">
             <div class="ed-article-thumb">
-              <img src="./assets/journal-uv.jpg" alt="Botanical calming ingredients and daily SPF prep" />
+              <img src="./assets/journal-uv.jpg" alt="Botanical calming ingredients and daily SPF prep" onerror="this.remove();" />
             </div>
             <div>
               <div class="ed-eyebrow">Recovery • 4 Min Read</div>
