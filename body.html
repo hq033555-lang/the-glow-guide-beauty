@@ -12,13 +12,19 @@
     .hub-hero { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
     .eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
     .hub-title { font-size: clamp(2.3rem, 5vw, 3.8rem); margin: 0 0 12px; line-height: 1.08; }
-    .hub-lead { color: var(--muted); max-width: 64ch; margin: 0 0 22px; }
+    .hub-lead { color: var(--muted); max-width: 66ch; margin: 0 0 22px; }
     .topic-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
     .topic-card { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .topic-card h2 { font-family: var(--font-serif); font-size: 1.55rem; margin: 0 0 6px; font-weight: 500; }
     .topic-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .topic-meta { margin-top: 10px; font-size: 0.82rem; color: var(--charcoal); opacity: 0.85; }
     .topic-link { color: var(--sage-hover); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-    .format-box { margin-top: 48px; background: var(--surface-beige); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px; }
+    .coverage-strip { margin-top: 32px; background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; }
+    .coverage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
+    .coverage-item { background: var(--bg-ivory); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
+    .coverage-item strong { display: block; font-size: 0.92rem; color: var(--charcoal); margin-bottom: 4px; }
+    .coverage-item span { display: block; font-size: 0.86rem; color: var(--muted); }
+    .format-box { margin-top: 28px; background: var(--surface-beige); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px; }
     .format-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 20px; margin: 14px 0 0; padding-left: 18px; color: var(--charcoal); }
     @media (min-width: 720px) { .topic-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1020px) { .topic-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -62,7 +68,7 @@
         <div class="eyebrow">Category 03 • Body Care</div>
         <h1 class="heading-serif hub-title">Body Care Guides</h1>
         <p class="hub-lead">
-          Practical, non-diagnostic editorial guides for torso breakouts, follicular texture, dryness, friction darkening, hair removal bumps, and UV tanning.
+          Practical, non-diagnostic editorial guides built around six focused URLs—covering dry and itchy relief, bump softening, friction care, post-shave comfort, and UV recovery without redundant filler pages.
         </p>
       </div>
     </section>
@@ -72,7 +78,8 @@
         <article class="topic-card">
           <div>
             <h2>Body Acne</h2>
-            <p>Back and chest congestion, sweat triggers, rinse-off actives, and barrier-safe care.</p>
+            <p>Back and chest congestion, sweat triggers, rinse-off actives, and post-workout barrier protection.</p>
+            <div class="topic-meta">Includes: BHA/BPO washes, sweat hygiene, escalation cues</div>
           </div>
           <a class="topic-link" href="./body-acne.html">Read Guide →</a>
         </article>
@@ -80,7 +87,8 @@
         <article class="topic-card">
           <div>
             <h2>Strawberry Skin</h2>
-            <p>Keratosis pilaris bumps, open comedones, gentle exfoliation, and moisture pairing.</p>
+            <p>Keratosis pilaris bump softening, open comedones, and smoothing rough arm or thigh texture.</p>
+            <div class="topic-meta">Includes: lactic acid, urea, gentle exfoliation pacing</div>
           </div>
           <a class="topic-link" href="./strawberry-skin.html">Read Guide →</a>
         </article>
@@ -88,7 +96,8 @@
         <article class="topic-card">
           <div>
             <h2>Dry Body Skin</h2>
-            <p>Post-shower sealing, lipid-rich lotions, and reducing winter flakiness.</p>
+            <p>Dry and itchy relief, post-shower sealing, and a practical body moisturizing routine for flaky shins and elbows.</p>
+            <div class="topic-meta">Includes: ceramides, occlusive layering, itch triggers</div>
           </div>
           <a class="topic-link" href="./dry-body-skin.html">Read Guide →</a>
         </article>
@@ -96,7 +105,8 @@
         <article class="topic-card">
           <div>
             <h2>Underarm Darkening</h2>
-            <p>Friction, shaving/waxing irritation, acanthosis awareness, and gentle tone care.</p>
+            <p>Friction care for underarms and high-rub zones, shaving/deodorant irritation, and safe tone support.</p>
+            <div class="topic-meta">Includes: friction reduction, velvety-skin awareness</div>
           </div>
           <a class="topic-link" href="./underarm-darkening.html">Read Guide →</a>
         </article>
@@ -104,7 +114,8 @@
         <article class="topic-card">
           <div>
             <h2>Ingrown Hairs</h2>
-            <p>Razor technique, pre-shave prep, calming bumps, and preventing scarring.</p>
+            <p>Razor technique, pre-shave prep, calming trapped follicles, and preventing dark marks or scarring.</p>
+            <div class="topic-meta">Includes: with-the-grain trimming, post-shave soothing</div>
           </div>
           <a class="topic-link" href="./ingrown-hairs.html">Read Guide →</a>
         </article>
@@ -112,10 +123,30 @@
         <article class="topic-card">
           <div>
             <h2>Sun Tanning</h2>
-            <p>UV pigment response, recovery care, realistic fading timelines, and daily SPF.</p>
+            <p>UV recovery, cooling care for uneven tone, realistic fading timelines, and daily broad-spectrum SPF.</p>
+            <div class="topic-meta">Includes: post-sun calming, pigment recovery, sun habits</div>
           </div>
           <a class="topic-link" href="./sun-tanning.html">Read Guide →</a>
         </article>
+      </div>
+
+      <div class="coverage-strip">
+        <div class="eyebrow" style="margin-bottom:4px;">Editorial Coverage Note</div>
+        <h2 class="heading-serif" style="margin:0; font-size:1.65rem;">How core body concerns map inside these 6 guides</h2>
+        <div class="coverage-grid">
+          <div class="coverage-item">
+            <strong>Dry &amp; Itchy Relief + Moisturizing</strong>
+            <span>Covered in <em>Dry Body Skin</em> (timing, humectants, occlusives) and reinforced in <em>Strawberry Skin</em>.</span>
+          </div>
+          <div class="coverage-item">
+            <strong>Bump Softening &amp; Texture</strong>
+            <span>Covered in <em>Strawberry Skin</em>, <em>Ingrown Hairs</em>, and <em>Body Acne</em>.</span>
+          </div>
+          <div class="coverage-item">
+            <strong>Friction &amp; Uneven Tone Care</strong>
+            <span>Covered in <em>Underarm Darkening</em> (rub/chafing context) and <em>Sun Tanning</em> (UV recovery).</span>
+          </div>
+        </div>
       </div>
 
       <div class="format-box">
