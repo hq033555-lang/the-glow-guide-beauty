@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hair Care Guides — The Glow Guide Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .hub-hero { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .hub-title { font-size: clamp(2.3rem, 5vw, 3.8rem); margin: 0 0 12px; line-height: 1.08; }
+    .hub-lead { color: var(--muted); max-width: 64ch; margin: 0 0 22px; }
+    .topic-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
+    .topic-card { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .topic-card h2 { font-family: var(--font-serif); font-size: 1.55rem; margin: 0 0 6px; font-weight: 500; }
+    .topic-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .topic-link { color: var(--sage-hover); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .format-box { margin-top: 48px; background: var(--surface-beige); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px; }
+    .format-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 20px; margin: 14px 0 0; padding-left: 18px; color: var(--charcoal); }
+    @media (min-width: 720px) { .topic-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1020px) { .topic-grid { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="./index.html" aria-label="The Glow Guide Beauty Home">
+        <span class="brand-wordmark">
+          <span class="brand-title">The Glow Guide</span>
+          <span class="brand-sub">beauty</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./hair.html">Hair</a>
+        <a href="./face.html">Face</a>
+        <a href="./body.html">Body</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="./index.html#newsletter">Subscribe</a>
+        <button id="menuOpenBtn" class="icon-btn menu-toggle" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <button id="menuCloseBtn" class="icon-btn" type="button" aria-label="Close menu" style="align-self:flex-end;">✕</button>
+    <a href="./index.html">Home</a>
+    <a href="./hair.html">Hair</a>
+    <a href="./face.html">Face</a>
+    <a href="./body.html">Body</a>
+    <a href="./about.html">About</a>
+  </aside>
+
+  <main class="section-pad" style="padding-top: 0;">
+    <section class="hub-hero">
+      <div class="container">
+        <div class="eyebrow">Category 01 • Hair Care</div>
+        <h1 class="heading-serif hub-title">Hair Care Guides</h1>
+        <p class="hub-lead">
+          Research-backed, non-diagnostic editorial notes on scalp balance, shedding patterns, wash habits, and ingredient clarity.
+        </p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="topic-grid">
+        <article class="topic-card">
+          <div>
+            <h2>Hair Fall</h2>
+            <p>Common causes, warning signs, and practical next steps.</p>
+          </div>
+          <a class="topic-link" href="./topic.html?category=hair&topic=hair-fall">Read Guide →</a>
+        </article>
+
+        <article class="topic-card">
+          <div>
+            <h2>Dandruff</h2>
+            <p>Flaking patterns, scalp care routines, and treatment notes.</p>
+          </div>
+          <a class="topic-link" href="./topic.html?category=hair&topic=dandruff">Read Guide →</a>
+        </article>
+
+        <article class="topic-card">
+          <div>
+            <h2>Frizzy / Dry Hair</h2>
+            <p>Moisture-first routines, supportive ingredients, and daily habits.</p>
+          </div>
+          <a class="topic-link" href="./topic.html?category=hair&topic=frizzy-dry-hair">Read Guide →</a>
+        </article>
+
+        <article class="topic-card">
+          <div>
+            <h2>Split Ends</h2>
+            <p>Mechanical damage prevention and realistic hair maintenance.</p>
+          </div>
+          <a class="topic-link" href="./topic.html?category=hair&topic=split-ends">Read Guide →</a>
+        </article>
+
+        <article class="topic-card">
+          <div>
+            <h2>Scalp Pimples</h2>
+            <p>Follicle triggers, gentle cleansing, and when to seek care.</p>
+          </div>
+          <a class="topic-link" href="./topic.html?category=hair&topic=scalp-pimples">Read Guide →</a>
+        </article>
+
+        <article class="topic-card">
+          <div>
+            <h2>Grey / White Hair</h2>
+            <p>Genetics, aging timelines, and non-hype pigment context.</p>
+          </div>
+          <a class="topic-link" href="./topic.html?category=hair&topic=grey-white-hair">Read Guide →</a>
+        </article>
+
+        <article class="topic-card">
+          <div>
+            <h2>Oily Scalp</h2>
+            <p>Sebum balance, washing frequency, and buildup management.</p>
+          </div>
+          <a class="topic-link" href="./topic.html?category=hair&topic=oily-scalp">Read Guide →</a>
+        </article>
+      </div>
+
+      <div class="format-box">
+        <div class="eyebrow" style="margin-bottom:4px;">Standard Topic Structure</div>
+        <h2 class="heading-serif" style="margin:0; font-size:1.7rem;">Every guide follows 10 editorial sections</h2>
+        <ol class="format-list">
+          <li>Introduction</li>
+          <li>Common causes</li>
+          <li>Symptoms and patterns</li>
+          <li>What may help</li>
+          <li>Ingredients guide</li>
+          <li>What to avoid</li>
+          <li>When to consult a dermatologist</li>
+          <li>Frequently asked questions</li>
+          <li>Related articles</li>
+          <li>Relevant quiz</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-title">The Glow Guide Beauty</div>
+          <p style="color: var(--muted); margin: 8px 0 0;">Simple, honest care for Hair, Face &amp; Body.</p>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Categories</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./hair.html" style="color:inherit; text-decoration:none;">Hair</a>
+            <a href="./face.html" style="color:inherit; text-decoration:none;">Face</a>
+            <a href="./body.html" style="color:inherit; text-decoration:none;">Body</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Editorial</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./about.html" style="color:inherit; text-decoration:none;">About</a>
+            <a href="./index.html" style="color:inherit; text-decoration:none;">Homepage</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Domain</div>
+          <span style="color: var(--muted);">theglowguidebeauty.com</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© The Glow Guide Beauty. All rights reserved.</span>
+        <span>Editorial Care Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
