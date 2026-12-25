@@ -3,6 +3,7 @@ HANDOFF NOTES FOR BUYER
 - Domain is NOT included. Buyer can connect their own domain.
 - Brand name: The Glow Guide Beauty
 - Add your Google Analytics ID if you want tracking
-- Connect newsletter form to your email provider (Mailchimp / ConvertKit)
+- Connect newsletter form to your email provider (Mailchimp / ConvertKit / Formspree)
+- Replace YOUR_WEB3FORMS_ACCESS_KEY in contact.html with your Web3Forms key (from web3forms.com)
 - Update contact email in privacy-policy.html and contact.html
 - Quiz answers are processed in browser and not stored on server
