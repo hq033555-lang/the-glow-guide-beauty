@@ -338,6 +338,27 @@
       font-family: inherit;
     }
 
+    /* Typography protection: prevent awkward hyphen breaks & mid-word wrapping */
+    main h1,
+    main h2,
+    main h3,
+    .ed-section-title,
+    .ed-article h3,
+    .ed-hub-card h3 {
+      overflow-wrap: normal;
+      word-break: normal;
+      hyphens: none;
+      -webkit-hyphens: none;
+      text-wrap: balance;
+    }
+
+    main p {
+      overflow-wrap: normal;
+      word-break: normal;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
     @media (min-width: 780px) {
       .ed-hero-top {
         grid-template-columns: 1.3fr 0.7fr;
@@ -351,6 +372,12 @@
       }
       .ed-split {
         grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr repeat(2, 1fr);
       }
     }
   </style>
@@ -504,8 +531,8 @@
             </div>
             <div>
               <div class="ed-eyebrow">Ritual • 6 Min Read</div>
-              <h3>Post-workout body care that respects follicles</h3>
-              <p>Timing, contact-time limits, and fabric choices for torso and shoulder congestion.</p>
+              <h3><span style="white-space: nowrap;">Post&#8209;workout</span> body care that respects follicles</h3>
+              <p>Timing, <span style="white-space: nowrap;">contact&#8209;time</span> limits, and fabric choices for torso and shoulder congestion.</p>
             </div>
           </a>
 
@@ -516,7 +543,6 @@
             <div>
               <div class="ed-eyebrow">Recovery • 4 Min Read</div>
               <h3>UV recovery and uneven tone without <span style="white-space: nowrap;">over&#8209;exfoliating</span></h3>
-              
               <p>Calming heat first, then supporting gradual clarity with consistent photoprotection.</p>
             </div>
           </a>
@@ -529,8 +555,7 @@
         <div class="ed-philosophy">
           <div>
             <div class="ed-eyebrow">Practice &amp; Standards</div>
-            <h2 class="ed-section-title" style="margin-top: 8px;">Non&#8209;diagnostic, researched, built to transfer.</h2>
-            
+            <h2 class="ed-section-title" style="margin-top: 8px;"><span style="white-space: nowrap;">Non&#8209;diagnostic</span>, researched, built to transfer.</h2>
             <p style="color: var(--ed-muted); margin: 12px 0 0; line-height: 1.65;">
               Every guide follows a ten-part editorial template—causes, patterns, ingredient notes, exclusions, FAQs, and dermatologist escalation—so the asset scales cleanly under a new owner.
             </p>
@@ -555,10 +580,10 @@
           <div class="ed-eyebrow">Dispatch</div>
           <h2 class="ed-section-title" style="font-size: 2.15rem;">Occasional notes, zero clutter.</h2>
           <p style="color: var(--ed-muted); margin: 0; line-height: 1.6;">
-            Seasonal barrier reminders and newly published guides from theglowguidebeauty.com.
+            Seasonal barrier reminders and newly published guides from The Glow Guide Beauty.
           </p>
           <form class="ed-form" onsubmit="event.preventDefault(); document.getElementById('subStatus').style.display='block';">
-            <input type="email" required placeholder="you@theglowguidebeauty.com" aria-label="Email address" />
+            <input type="email" required placeholder="you@example.com" aria-label="Email address" />
             <button class="btn-primary" type="submit">Subscribe</button>
           </form>
           <div id="subStatus" style="display:none; font-size: 0.88rem; color: var(--ed-sage-dark);">
@@ -594,7 +619,7 @@
             <a href="./disclaimer.html" style="color:inherit; text-decoration:none;">Disclaimer</a>
           </div>
         </div>
-    </div>
+      </div>
       <div class="footer-bottom">
         <span>© The Glow Guide Beauty. All rights reserved.</span>
         <span>Editorial Care Archive</span>
