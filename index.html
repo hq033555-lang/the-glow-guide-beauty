@@ -400,7 +400,18 @@
 
     @media (min-width: 860px) {
       .footer-grid { grid-template-columns: 1.5fr repeat(2, 1fr); }
-    }
+    }#mobileDrawer.is-open,
+#mobileDrawer.open {
+  display: flex !important;
+  transform: translateX(0) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.drawer-backdrop.is-open {
+  display: block !important;
+  opacity: 1 !important;
+}
+    
   </style>
 </head>
 <body>
