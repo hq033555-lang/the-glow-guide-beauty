@@ -243,6 +243,40 @@ body {
   z-index: 999;
 }
 
-.mobile-drawer.is-open {
+.mobile-drawer.is-open {/* Mobile editorial typography: stop ugly mid-word breaks & awkward hyphens */
+.site-header + main h1,
+.site-header + main h2,
+.site-header + main h3,
+.ed-section-title,
+.policy-title,
+.policy-wrap h2 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  -webkit-hyphens: none;
+  text-wrap: balance;
+}
+
+.site-header + main p,
+.policy-wrap p,
+.policy-wrap li {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+@media (max-width: 640px) {
+  .site-header + main h3 {
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem);
+    line-height: 1.22;
+  }
+
+  .site-header + main p {
+    font-size: 0.96rem;
+    line-height: 1.62;
+  }
+}
+
   transform: translateX(0);
 }
