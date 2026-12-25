@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — The Glow Guide Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .contact-wrap { max-width: 760px; margin-inline: auto; }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .contact-title { font-size: clamp(2.3rem, 5vw, 3.6rem); margin: 0 0 12px; line-height: 1.08; }
+    .contact-lead { color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+    .contact-card { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px; display: grid; gap: 16px; }
+    .field-group { display: grid; gap: 6px; }
+    .field-group label { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); }
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-ivory, #FAF8F5);
+      color: var(--charcoal);
+      font-family: inherit;
+    }
+    .note-box { background: var(--surface-beige); border-left: 3px solid var(--sage); padding: 14px 18px; border-radius: var(--radius-sm); margin-top: 20px; color: var(--muted); }
+    main h1, main h2 { overflow-wrap: normal; word-break: normal; hyphens: none; -webkit-hyphens: none; text-wrap: balance; }
+    @media (min-width: 860px) { .footer-grid { grid-template-columns: 1.5fr repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="./index.html" aria-label="The Glow Guide Beauty Home">
+        <span class="brand-wordmark">
+          <span class="brand-title">The Glow Guide</span>
+          <span class="brand-sub">beauty</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./hair.html">Hair</a>
+        <a href="./face.html">Face</a>
+        <a href="./body.html">Body</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="./index.html#newsletter">Subscribe</a>
+        <button id="menuOpenBtn" class="icon-btn menu-toggle" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <button id="menuCloseBtn" class="icon-btn" type="button" aria-label="Close menu" style="align-self:flex-end;">✕</button>
+    <a href="./index.html">Home</a>
+    <a href="./hair.html">Hair</a>
+    <a href="./face.html">Face</a>
+    <a href="./body.html">Body</a>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+  </aside>
+
+  <main class="section-pad">
+    <div class="container contact-wrap">
+      <div class="eyebrow">Reader &amp; Buyer Inquiries</div>
+      <h1 class="heading-serif contact-title">Contact</h1>
+      <p class="contact-lead">
+        Questions about editorial guides, corrections, or asset-transfer details are welcome. Use the form below and we'll reply by email.
+      </p>
+
+      <form id="contactForm" class="contact-card">
+        <div class="field-group">
+          <label for="contactName">Name</label>
+          <input id="contactName" name="name" type="text" required placeholder="Your name" />
+        </div>
+        <div class="field-group">
+          <label for="contactEmail">Email</label>
+          <input id="contactEmail" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field-group">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" rows="5" required placeholder="How can we help?"></textarea>
+        </div>
+        <div>
+          <button class="btn-primary" id="contactSubmit" type="submit">Send Message</button>
+        </div>
+        <div id="contactStatus" style="display:none; font-size:0.9rem; color:var(--sage-hover);">
+          Thanks! Your message has been sent. We'll reply by email soon.
+        </div>
+      </form>
+
+      <div class="note-box">
+        <strong>Non-diagnostic notice:</strong> We cannot provide individual medical diagnoses or prescription guidance via email or forms. For persistent or severe concerns, please consult a qualified dermatologist or doctor.
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-title">The Glow Guide Beauty</div>
+          <p style="color: var(--muted); margin: 8px 0 0;">Simple, honest care for Hair, Face &amp; Body.</p>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Categories</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./hair.html" style="color:inherit; text-decoration:none;">Hair</a>
+            <a href="./face.html" style="color:inherit; text-decoration:none;">Face</a>
+            <a href="./body.html" style="color:inherit; text-decoration:none;">Body</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Editorial</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./about.html" style="color:inherit; text-decoration:none;">About</a>
+            <a href="./contact.html" style="color:inherit; text-decoration:none;">Contact</a>
+            <a href="./privacy-policy.html" style="color:inherit; text-decoration:none;">Privacy Policy</a>
+            <a href="./terms-of-use.html" style="color:inherit; text-decoration:none;">Terms of Use</a>
+            <a href="./disclaimer.html" style="color:inherit; text-decoration:none;">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© The Glow Guide Beauty. All rights reserved.</span>
+        <span>Editorial Care Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web3Forms script (replace access_key with your own from web3forms.com) -->
+  <script>
+  (function(){
+    var KEY = "YOUR_WEB3FORMS_ACCESS_KEY"; // <-- Apna Web3Forms key yahan daalein
+    var form = document.getElementById("contactForm");
+    if(!form) return;
+    var btn = document.getElementById("contactSubmit");
+    var status = document.getElementById("contactStatus");
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      var data = {
+        access_key: KEY,
+        subject: "New inquiry from The Glow Guide Beauty",
+        name: form.name.value,
+        email: form.email.value,
+        message: form.message.value
+      };
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(!j.success) throw new Error("failed");
+        form.reset();
+        btn.textContent = "Sent!";
+        status.style.display = "block";
+      })
+      .catch(function(){
+        btn.disabled = false;
+        btn.textContent = "Send Message";
+        status.style.display = "block";
+        status.textContent = "Something went wrong. Please email hello@theglowguidebeauty.com directly.";
+        status.style.color = "red";
+      });
+    });
+  })();
+  </script>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
