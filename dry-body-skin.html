@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Are creams better than thin lotions for dry legs?</strong> Usually yes—higher oil-to-water creams and balms reduce evaporation longer than watery lotions.</p>
-        <p><strong>Should I use body oil alone?</strong> Oils seal moisture better over a damp base or lotion than on completely dry skin.</p>
+        <details class="faq-item">
+          <summary>Are creams better than thin lotions for dry legs?</summary>
+          <p>Usually yes—higher oil-to-water creams and balms reduce evaporation longer than watery lotions, especially on shins and elbows.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I use body oil alone?</summary>
+          <p>Oils seal moisture better when layered over damp skin or a plain lotion rather than applied to completely dry skin.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How soon after showering should I moisturize?</summary>
+          <p>Within about three minutes of patting dry helps lock in surface water before it evaporates and leaves skin feeling tight.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use urea or lactic acid lotion on cracked skin?</summary>
+          <p>Avoid acids on raw, cracked, or bleeding areas because they can sting; stick to bland ceramide creams or petrolatum until healed.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I see a dermatologist for dry body skin?</summary>
+          <p>If itching disrupts sleep, patches ooze or crust, or widespread scaling does not improve with steady moisturizing, book a clinical check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
