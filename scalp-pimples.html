@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Are scalp pimples always acne?</strong> Not always—folliculitis and contact irritation are very common mimics on the scalp.</p>
-        <p><strong>Should I stop conditioning completely?</strong> No; keep conditioner on mid-lengths and ends so hair stays manageable while protecting the scalp.</p>
+        <details class="faq-item">
+          <summary>Are scalp pimples always acne?</summary>
+          <p>Not always—folliculitis, buildup, and contact irritation are very common mimics on the scalp.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I stop conditioning completely?</summary>
+          <p>No; keep conditioner on mid-lengths and ends and rinse thoroughly so residue does not sit on the scalp.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can oiling the scalp make bumps worse?</summary>
+          <p>Heavy oils around active follicles can trap heat and debris; pausing root oiling during a flare-up is often safer.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does a mild flare-up usually take to calm down?</summary>
+          <p>Many surface bumps settle over a couple of weeks with cleaner post-workout rinsing and fewer heavy styling products.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I see a dermatologist for scalp bumps?</summary>
+          <p>If bumps are deep and painful, ooze pus, keep returning in the exact same spot, or leave thinning/bald patches, book a clinical visit.</p>
+        </details>
       </section>
 
       <section class="doc-block">
