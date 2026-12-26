@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Is body acne always bacterial?</strong> No—clogged follicles, friction, and yeast folliculitis can all produce similar-looking bumps.</p>
-        <p><strong>Do leave-on sprays help hard-to-reach spots?</strong> Lightweight salicylic or glycolic sprays can be useful on dry back skin if tolerated.</p>
+        <details class="faq-item">
+          <summary>Is body acne always bacterial?</summary>
+          <p>No—clogged follicles, friction, and yeast folliculitis can all produce similar-looking bumps on the chest, back, or shoulders.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do leave-on sprays help hard-to-reach spots?</summary>
+          <p>Lightweight salicylic or glycolic sprays can be useful on dry back skin if tolerated, especially after showering.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I wash my back before or after rinsing hair conditioner?</summary>
+          <p>Rinse conditioner out first, then wash your back and chest with a targeted cleanser so heavy residues do not linger in pores.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does benzoyl peroxide bleach towels and shirts?</summary>
+          <p>Benzoyl peroxide can oxidize dyes on contact; rinse thoroughly in the shower and use white or older towels when possible.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I see a dermatologist for body breakouts?</summary>
+          <p>If bumps are deep and painful, leave dark marks or scars, spread widely across the torso, or do not respond to steady wash routines, book a clinical check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
