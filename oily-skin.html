@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -115,8 +119,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Does oily skin still need moisturizer?</strong> Yes—water hydration and barrier lipids are separate from surface sebum, and light gel-creams keep skin balanced.</p>
-        <p><strong>Does oiliness decrease with age?</strong> Many people notice lower sebum output over time, though climate and hormones still play a role.</p>
+        <details class="faq-item">
+          <summary>Does oily skin still need moisturizer?</summary>
+          <p>Yes—water hydration and barrier lipids are separate from surface sebum, and light gel-creams keep skin balanced without feeling heavy.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does oiliness decrease with age?</summary>
+          <p>Many people notice lower sebum output over time, though climate, humidity, and hormones still play a major role.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How often should I wash an oily face?</summary>
+          <p>Twice a day with a gentle pH-balanced cleanser is usually enough; over-washing can irritate the barrier and make shine feel worse.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use blotting papers instead of washing midday?</summary>
+          <p>Yes—gently pressing blotting sheets lifts surface oil without stripping your sunscreen or irritating active breakouts.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I see a dermatologist for oily skin?</summary>
+          <p>If excess oil comes with deep cystic acne, scarring, persistent redness, or greasy scaling around the brows and nose, book an in-person check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
