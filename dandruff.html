@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Is dandruff contagious?</strong> No—it cannot spread from person to person or through sharing a comb.</p>
-        <p><strong>Does dandruff cause permanent hair loss?</strong> Dandruff itself does not permanently destroy follicles, though heavy scratching and inflammation can increase temporary shedding.</p>
+        <details class="faq-item">
+          <summary>Is dandruff contagious?</summary>
+          <p>No—it cannot spread from person to person or through sharing a comb or brush.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does dandruff cause permanent hair loss?</summary>
+          <p>Dandruff itself does not permanently destroy follicles, though heavy scratching and inflammation can increase temporary shedding.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does a new anti-dandruff shampoo take to show results?</summary>
+          <p>Most routines need a few weeks of consistent wash-day use to judge properly; switching every few days makes patterns harder to read.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I leave medicated shampoo on before rinsing?</summary>
+          <p>Follow the label directions, which often ask for a few minutes of contact time so active ingredients can work on the scalp surface.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I pause and see a dermatologist?</summary>
+          <p>If redness spreads past the hairline, scales are thick and crusted, pain or oozing appears, or flaking does not improve after several weeks, get an in-person check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
