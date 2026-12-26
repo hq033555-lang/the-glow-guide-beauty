@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Does stress turn hair white overnight?</strong> Existing shafts cannot change color instantly, though severe stress can accelerate shedding and affect future regrowth cycles.</p>
-        <p><strong>Why do grey hairs look stiffer?</strong> Lower cuticle lubrication and slightly different shaft geometry make them catch the light and feel wirier.</p>
+        <details class="faq-item">
+          <summary>Does stress turn hair white overnight?</summary>
+          <p>Existing shafts cannot change color instantly, though severe stress can accelerate shedding and affect future regrowth cycles.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why do grey hairs look stiffer?</summary>
+          <p>Lower cuticle lubrication and slightly different shaft geometry make them catch the light and feel wirier.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How often should I use purple or violet shampoo?</summary>
+          <p>Usually only occasionally—overusing it can leave porous silver hair looking dull or slightly tinted.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will plucking a grey hair make more grow back?</summary>
+          <p>No, it does not multiply hairs, though repeated pulling can inflame or damage the follicle over time.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should early graying prompt a doctor's visit?</summary>
+          <p>If it starts very early in childhood or teens, arrives alongside sudden hair loss, or comes with fatigue or thyroid signs, get a clinical check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
