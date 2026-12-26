@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -115,8 +119,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Does "hypoallergenic" guarantee zero reaction?</strong> No—it is a marketing term, not a guarantee, so checking the ingredient list and patch testing still matter.</p>
-        <p><strong>Can sensitive skin ever use retinoids?</strong> Often yes, once the barrier is calm—starting with a low-strength or buffered formula helps.</p>
+        <details class="faq-item">
+          <summary>Does "hypoallergenic" guarantee zero reaction?</summary>
+          <p>No—it is a marketing term, not a guarantee, so checking the ingredient list and patch testing still matter.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can sensitive skin ever use retinoids?</summary>
+          <p>Often yes, once the barrier is calm—starting with a low-strength or buffered formula helps minimize irritation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How should I patch-test a new product properly?</summary>
+          <p>Apply a small amount behind the ear or along the jawline for several days in a row before trying it on the full face.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why do products sting when my skin is dry?</summary>
+          <p>A weakened skin barrier lets water and active ingredients penetrate faster, which can trigger temporary burning or redness even from mild formulas.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I see a dermatologist for recurring reactions?</summary>
+          <p>If flushing stays fixed across the cheeks and nose, hives or swelling appear, or reactions continue on a simple fragrance-free routine, book a clinical check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
