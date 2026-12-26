@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -115,10 +119,80 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Does purging mean a product is failing?</strong> Mild, temporary bumps in areas where you usually break out can happen with retinoids or acids, whereas widespread rash or burning signals irritation.</p>
-        <p><strong>How long do routines take to show results?</strong> Most evidence-backed acne routines need 6 to 12 weeks of steady use.</p>
+        <details class="faq-item">
+          <summary>Does purging mean a product is failing?</summary>
+          <p>Mild, temporary bumps in areas where you usually break out can happen with retinoids or acids, whereas widespread rash or burning signals irritation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long do routines take to show results?</summary>
+          <p>Most evidence-backed acne routines need 6 to 12 weeks of steady use before clear, durable improvement shows.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use benzoyl peroxide and salicylic acid at the same time?</summary>
+          <p>Layering both in the same routine often causes excessive dryness and irritation; alternating days or using one wash with one leave-on is usually gentler.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do spot treatments replace a full daily routine?</summary>
+          <p>Spot treatments can calm a single pimple a bit faster, but preventing recurring clogs still depends on consistent cleansing, moisturizer, and SPF.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I book a dermatologist visit for breakouts?</summary>
+          <p>If you have deep painful cysts, scarring, sudden severe flares, or no progress after 8 to 12 weeks of steady care, get an in-person evaluation.</p>
+        </details>
       </section>
 
       <section class="doc-block">
         <h2>9. Related Articles</h2>
-        <div
+        <div class="related-grid">
+          <a class="related-card" href="./oily-skin.html">Oily Skin Guide →</a>
+          <a class="related-card" href="./dark-spots-hyperpigmentation.html">Dark Spots &amp; Hyperpigmentation →</a>
+          <a class="related-card" href="./sensitive-skin.html">Sensitive Skin Guide →</a>
+        </div>
+      </section>
+
+      <section class="doc-block">
+        <h2>9. Relevant Quiz</h2>
+        <p>Do your breakouts show up mostly as jawline flares around stress or cycles, or steady clogged pores across the T-zone?</p>
+        <button class="btn-primary quiz-btn" type="button" onclick="document.getElementById('quizAns').style.display='block'">Check Pattern Note</button>
+        <p id="quizAns" class="note-box" style="display:none;"><strong>Note:</strong> T-zone congestion often responds well to BHA and light hydration; recurring hormonal or deep jawline flares are worth discussing with a dermatologist.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-title">The Glow Guide Beauty</div>
+          <p style="color: var(--muted); margin: 8px 0 0;">Simple, honest care for Hair, Face &amp; Body.</p>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Categories</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./hair.html" style="color:inherit; text-decoration:none;">Hair</a>
+            <a href="./face.html" style="color:inherit; text-decoration:none;">Face</a>
+            <a href="./body.html" style="color:inherit; text-decoration:none;">Body</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Editorial</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./about.html" style="color:inherit; text-decoration:none;">About</a>
+            <a href="./index.html" style="color:inherit; text-decoration:none;">Homepage</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Domain</div>
+          <span style="color: var(--muted);">theglowguidebeauty.com</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© The Glow Guide Beauty. All rights reserved.</span>
+        <span>Editorial Care Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
