@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>How long does a body tan take to fade?</strong> Mild tans often soften over several weeks as outer cells shed, while deeper UV pigment can take months.</p>
-        <p><strong>Does a "base tan" protect against sunburn?</strong> Only minimally—equivalent to a very low SPF—and still carries UV damage.</p>
+        <details class="faq-item">
+          <summary>How long does a body tan take to fade?</summary>
+          <p>Mild tans often soften over several weeks as outer cells shed, while deeper UV pigment can take months—especially without daily sunscreen.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does a "base tan" protect against sunburn?</summary>
+          <p>Only minimally—equivalent to a very low SPF—and it still reflects UV damage to skin cells.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I exfoliate right after getting a tan or sunburn?</summary>
+          <p>Wait until heat, tenderness, and peeling fully settle; scrubbing inflamed skin worsens irritation and uneven marks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need sunscreen on cloudy days or short commutes?</summary>
+          <p>Yes—UV rays pass through clouds and bright windows, and regular protection is what keeps a tan from deepening.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should sun exposure prompt medical care?</summary>
+          <p>Seek prompt medical attention for severe blistering burns, fever or chills, unusual changing moles, or stubborn patches that do not fade.</p>
+        </details>
       </section>
 
       <section class="doc-block">
