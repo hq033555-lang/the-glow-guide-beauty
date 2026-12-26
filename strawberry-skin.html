@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Can strawberry skin be cured permanently?</strong> Genetic KP can be kept much smoother with maintenance, though stopping care often lets texture return.</p>
-        <p><strong>Is shaving the cause?</strong> Shaving can make dark dots more noticeable after hair removal, while KP itself is follicular keratin buildup.</p>
+        <details class="faq-item">
+          <summary>Can strawberry skin be cured permanently?</summary>
+          <p>Genetic KP can be kept much smoother with maintenance, though stopping gentle exfoliation and moisturizing often lets texture return.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is shaving the cause?</summary>
+          <p>Shaving can make dark dots more noticeable after hair removal, while KP itself is follicular keratin buildup.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I scrub harder to remove the dark dots?</summary>
+          <p>No—harsh scrubs, pumice stones, or aggressive dry brushing can inflame follicles and leave redness or dark marks behind.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How often should I use lactic acid or urea body lotion?</summary>
+          <p>Starting a few times a week is usually enough; pair it with a plain moisturizer on damp skin so the barrier stays comfortable.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I see a dermatologist for strawberry skin?</summary>
+          <p>If bumps become painful, pustular, spread quickly, or stay irritated despite gentle keratolytic care, book a clinical check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
@@ -152,24 +174,4 @@
           </div>
         </div>
         <div>
-          <div class="brand-title" style="margin-bottom: 10px;">Editorial</div>
-          <div style="display:grid; gap:6px;">
-            <a href="./about.html" style="color:inherit; text-decoration:none;">About</a>
-            <a href="./index.html" style="color:inherit; text-decoration:none;">Homepage</a>
-          </div>
-        </div>
-        <div>
-          <div class="brand-title" style="margin-bottom: 10px;">Domain</div>
-          <span style="color: var(--muted);">theglowguidebeauty.com</span>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© The Glow Guide Beauty. All rights reserved.</span>
-        <span>Editorial Care Archive</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="./main.js" defer></script>
-</body>
-</html>
+          <div class="brand-title" style="margin-bottom: 10px;">
