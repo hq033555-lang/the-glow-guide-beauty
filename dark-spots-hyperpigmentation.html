@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -115,8 +119,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>How long do post-acne dark spots take to fade?</strong> Mild marks can soften in a few weeks, while deeper pigment often takes 3 to 6 months or longer.</p>
-        <p><strong>Do tinted sunscreens help?</strong> Yes—iron oxides in tinted formulas help block visible light that can worsen stubborn patches.</p>
+        <details class="faq-item">
+          <summary>How long do post-acne dark spots take to fade?</summary>
+          <p>Mild marks can soften in a few weeks, while deeper pigment often takes 3 to 6 months or longer with steady daily sunscreen.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do tinted sunscreens help?</summary>
+          <p>Yes—iron oxides in tinted formulas help block visible light that can worsen stubborn patches like melasma.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I stop using brightening actives if my skin stings?</summary>
+          <p>Yes—irritation can trigger rebound inflammation and make dark spots linger longer. Pause actives and rebuild barrier comfort first.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I layer multiple pigment serums at once?</summary>
+          <p>It is usually safer to introduce one targeted ingredient at a time alongside sunscreen so you can track tolerance and results clearly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should a spot be checked by a dermatologist?</summary>
+          <p>If a mark changes shape, size, or border, bleeds or crusts, or does not improve after months of gentle care, book an in-person exam.</p>
+        </details>
       </section>
 
       <section class="doc-block">
