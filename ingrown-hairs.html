@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Do electric trimmers reduce ingrown hairs?</strong> Often yes—leaving a tiny stubble length prevents the tip from curling back under the skin.</p>
-        <p><strong>Can hair-removal lasers help long term?</strong> Professional hair reduction can lower recurrence over multiple sessions when matched to skin and hair type.</p>
+        <details class="faq-item">
+          <summary>Do electric trimmers reduce ingrown hairs?</summary>
+          <p>Often yes—leaving a tiny stubble length prevents the tip from curling back under the skin.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can hair-removal lasers help long term?</summary>
+          <p>Professional hair reduction can lower recurrence over multiple sessions when matched to skin and hair type.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I dig out a trapped hair with tweezers or a needle?</summary>
+          <p>Avoid digging—it pushes bacteria deeper, worsens inflammation, and increases the risk of dark marks or scarring.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I shave to lower ingrown hair risk?</summary>
+          <p>Prep with warm water, use a clean low-blade razor with the grain, avoid pulling skin taut, and skip tight friction right after.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I see a dermatologist for ingrown hairs?</summary>
+          <p>If bumps turn into painful cysts, show spreading warmth or pus, leave raised scars, or keep returning chronically, book a clinical check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
