@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Does washing hair daily cause hair fall?</strong> Usually no—washing loosens hairs that were already detached, though harsh shampoo can cause breakage.</p>
-        <p><strong>Do oils regrow lost follicles?</strong> Oils can improve shine and reduce friction, not cure medical or genetic hair loss.</p>
+        <details class="faq-item">
+          <summary>Does washing hair daily cause hair fall?</summary>
+          <p>Usually no—washing loosens hairs that were already detached, though harsh shampoo or rough detangling can cause breakage.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do oils regrow lost follicles?</summary>
+          <p>Oils can improve shine and reduce friction on the hair shaft, not cure medical, hormonal, or genetic hair loss.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does it take to tell if a routine change is helping?</summary>
+          <p>Because hair cycles slowly, expect at least 8–12 weeks of steady habits before judging shedding trends fairly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I stop oiling completely if I am shedding?</summary>
+          <p>Not necessarily, unless heavy oil triggers flaking or clogged pores; keep application light and avoid aggressive massage on tender roots.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When is shedding a sign to get lab work or a specialist check?</summary>
+          <p>If extra shedding lasts past 3 months, shows round bald patches, or comes with scalp pain, redness, or scarring, book a dermatologist visit.</p>
+        </details>
       </section>
 
       <section class="doc-block">
