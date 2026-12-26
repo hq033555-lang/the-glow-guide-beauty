@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Can eye creams permanently remove dark circles?</strong> They can soften dryness, mild puffiness, and surface pigment, while genetics and bone structure remain outside topical control.</p>
-        <p><strong>Do cold compresses help?</strong> Yes—short, gentle cooling mainly helps morning puffiness and temporary congestion.</p>
+        <details class="faq-item">
+          <summary>Can eye creams permanently remove dark circles?</summary>
+          <p>They can soften dryness, mild puffiness, and surface pigment, while genetics and bone structure remain outside topical control.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do cold compresses help?</summary>
+          <p>Yes—short, gentle cooling mainly helps morning puffiness and temporary fluid congestion.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why do my under-eyes look darker when I rub them?</summary>
+          <p>Frequent friction irritates thin under-eye skin and can trigger both inflammation and gradual post-inflammatory pigment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use my regular face retinoid under my eyes?</summary>
+          <p>Strong face actives can sting near the lash line; if tolerated at all, keep them buffered over moisturizer and away from the eyelids.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I check with a dermatologist or eye doctor?</summary>
+          <p>If darkness appears suddenly on only one side, comes with swelling, itching, or eczema, or does not match your usual baseline, get an in-person check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
