@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Does washing more often make the scalp oilier?</strong> Sebum production is mostly biological, though overly harsh stripping can irritate the surface; gentle, regular washing usually feels cleaner.</p>
-        <p><strong>Can fine hair look oily faster?</strong> Yes—more strands per square centimeter spread natural oils down the shaft quicker.</p>
+        <details class="faq-item">
+          <summary>Does washing more often make the scalp oilier?</summary>
+          <p>Sebum production is mostly biological, though overly harsh stripping can irritate the surface; gentle, regular washing usually feels cleaner.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can fine hair look oily faster?</summary>
+          <p>Yes—more strands per square centimeter spread natural oils down the shaft quicker, making roots look flat sooner.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is dry shampoo a good substitute for washing?</summary>
+          <p>It works well as an occasional bridge between washes, but multi-day buildup can clog follicles and irritate the scalp.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where should conditioner go if my roots get greasy?</summary>
+          <p>Keep conditioner strictly on mid-lengths and ends, and rinse thoroughly before stepping out of the shower.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I get a dermatologist's opinion?</summary>
+          <p>If grease comes with stubborn redness, painful bumps, thick yellow scales, or extra shedding, book an in-person check.</p>
+        </details>
       </section>
 
       <section class="doc-block">
