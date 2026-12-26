@@ -19,6 +19,10 @@
     .quiz-btn { margin-top: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .related-card { display: block; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--charcoal); text-decoration: none; background: var(--bg-ivory); }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); list-style: none; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -114,8 +118,26 @@
 
       <section class="doc-block">
         <h2>8. Frequently Asked Questions</h2>
-        <p><strong>Is frizz always a sign of damage?</strong> No—healthy wavy and curly hair naturally frizzes when humidity shifts or when strands are brushed dry.</p>
-        <p><strong>Do deep conditioners permanently fix dryness?</strong> They temporarily smooth and hydrate the fiber; regular trims and gentle habits keep results steady.</p>
+        <details class="faq-item">
+          <summary>Is frizz always a sign of damage?</summary>
+          <p>No—healthy wavy and curly hair naturally frizzes when humidity shifts or when strands are brushed dry.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do deep conditioners permanently fix dryness?</summary>
+          <p>They temporarily smooth and hydrate the fiber; regular trims and gentle habits keep results steady.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does my hair feel frizzier in very humid weather?</summary>
+          <p>When the cuticle is lifted or porous, excess moisture in the air enters unevenly and causes swelling and flyaways.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I apply hair oil or serum on dry hair or damp hair?</summary>
+          <p>Lightweight leave-ins and serums usually distribute more evenly on damp hair, while a tiny drop on dry ends can tame mid-day flyaways.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I pause styling and get a clinical check?</summary>
+          <p>If dryness is paired with painful scalp burning, thick scaling, or sudden snapping across the whole head, consult a dermatologist.</p>
+        </details>
       </section>
 
       <section class="doc-block">
