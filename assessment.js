@@ -11,6 +11,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  function optLabel(opt) {
+    return typeof opt === "string" ? opt : opt.label;
+  }
+
+  function isRedFlagOption(opt) {
+    return typeof opt === "object" && opt !== null && Boolean(opt.redFlag);
+  }
+
   const TRACKS = {
     hair: {
       title: "Hair Fall Assessment",
@@ -23,7 +31,15 @@
         { id: "triggers", q: "4. Have you had a recent illness, stress, or lifestyle shift?", options: ["Yes, within last 3–4 months", "Ongoing high stress / sleep shift", "No obvious change"] },
         { id: "products", q: "5. Have you changed your hair products or styling routine?", options: ["Yes, new shampoo/actives/dye", "Frequent heat or tight styling", "No recent product change"] },
         { id: "family", q: "6. Is there a family history of hair loss?", options: ["Yes (one or both sides)", "Not sure", "No known family pattern"] },
-        { id: "symptoms", q: "7. Have you noticed any other symptoms alongside shedding?", options: ["None noticed", "Patchy spots, scarring, or oozing/pain", "Fatigue or broader changes"] }
+        {
+          id: "symptoms",
+          q: "7. Have you noticed any other symptoms alongside shedding?",
+          options: [
+            "None noticed",
+            { label: "Patchy spots, scarring, or oozing/pain", redFlag: true },
+            "Fatigue or broader changes"
+          ]
+        }
       ],
       factors: "Shedding duration, recent illness or stress, styling friction, and family patterns can overlap.",
       careNote: "Keep cleansing gentle, reduce high-heat or tight tension styling, and patch-test new scalp products.",
@@ -38,7 +54,15 @@
         { id: "duration", q: "2. How long has this pattern been going on?", options: ["Under 2 weeks", "2–8 weeks", "Several months"] },
         { id: "routine", q: "3. Have you recently added new actives or exfoliants?", options: ["Yes, multiple actives", "One new product", "No recent change"] },
         { id: "spf", q: "4. Do you use a daily broad-spectrum sunscreen?", options: ["Most days", "Occasionally", "Rarely / never"] },
-        { id: "redflag", q: "5. Do you have severe burning, swelling, blisters, or crusting?", options: ["No", "Mild stinging only", "Yes, noticeable swelling/pain/oozing"] }
+        {
+          id: "redflag",
+          q: "5. Do you have severe burning, swelling, blisters, or crusting?",
+          options: [
+            "No",
+            "Mild stinging only",
+            { label: "Yes, noticeable swelling/pain/oozing", redFlag: true }
+          ]
+        }
       ],
       factors: "Active layering, climate shifts, barrier irritation, and UV exposure often interact.",
       careNote: "Prioritize mild cleansing, daily sunscreen as tolerated, and introducing one new product at a time.",
@@ -52,7 +76,15 @@
         { id: "zone", q: "1. Which area do you want to focus on?", options: ["Back / chest / shoulders", "Arms / thighs (bumps)", "Shins / elbows (dryness)", "Underarms / friction zones"] },
         { id: "friction", q: "2. Do sweat, tight clothing, or shaving/waxing play a role?", options: ["Yes, frequent friction/shaving", "Mostly seasonal dryness", "Unsure"] },
         { id: "postcare", q: "3. Do you apply moisturizer after showering?", options: ["Usually within minutes", "Sometimes", "Rarely"] },
-        { id: "redflag", q: "4. Are there signs of deep pain, pus, spreading warmth, or fever?", options: ["No", "Mild itch only", "Yes"] }
+        {
+          id: "redflag",
+          q: "4. Are there signs of deep pain, pus, spreading warmth, or fever?",
+          options: [
+            "No",
+            "Mild itch only",
+            { label: "Yes", redFlag: true }
+          ]
+        }
       ],
       factors: "Sweat, friction from clothing or hair removal, and post-shower moisture timing commonly play a role.",
       careNote: "Rinse after heavy workouts, choose breathable fabrics, and apply moisturizer on damp skin.",
@@ -69,10 +101,14 @@
   if (!mount) return;
 
   function hasRedFlag(track, answers) {
-    if (track === "hair") return answers.symptoms === "Patchy spots, scarring, or oozing/pain";
-    if (track === "face") return answers.redflag === "Yes, noticeable swelling/pain/oozing";
-    if (track === "body") return answers.redflag === "Yes";
-    return false;
+    const cfg = TRACKS[track];
+    if (!cfg) return false;
+    return cfg.questions.some((item) => {
+      const selectedLabel = answers[item.id];
+      if (!selectedLabel) return false;
+      const matchedOpt = item.options.find((opt) => optLabel(opt) === selectedLabel);
+      return isRedFlagOption(matchedOpt);
+    });
   }
 
   function render() {
@@ -124,8 +160,9 @@
       <h2 style="margin-top:0;">${escapeHtml(item.q)}</h2>
       <div class="option-list">
         ${item.options.map((opt) => {
-          const safeOpt = escapeHtml(opt);
-          const isSelected = chosen === opt ? "is-selected" : "";
+          const label = optLabel(opt);
+          const safeOpt = escapeHtml(label);
+          const isSelected = chosen === label ? "is-selected" : "";
           return `<button type="button" class="option-btn ${isSelected}" data-opt="${safeOpt}">${safeOpt}</button>`;
         }).join("")}
       </div>
