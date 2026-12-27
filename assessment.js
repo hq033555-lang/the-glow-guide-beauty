@@ -41,8 +41,11 @@
       ]
     }
   };
+  const params = new URLSearchParams(window.location.search);
+  const requestedTrack = params.get("track");
+  const initialTrack = TRACKS[requestedTrack] ? requestedTrack : "hair";
 
-  let state = { track: "hair", index: 0, answers: {}, showResults: false };
+  let state = { track: initialTrack, index: 0, answers: {}, showResults: false };
   const mount = document.getElementById("quizMount");
   if (!mount) return;
 
