@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care Assessment — The Glow Guide Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .quiz-wrap { width: min(760px, 92vw); margin: 40px auto 72px; }
+    .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
+    .quiz-tab { padding: 10px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-elevated); cursor: pointer; font: inherit; color: var(--charcoal); }
+    .quiz-tab[aria-pressed="true"] { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+    .quiz-tab:disabled { opacity: 0.45; cursor: not-allowed; }
+    .quiz-card { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .progress-bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--sage-hover, #526251); transition: width 0.2s ease; }
+    .option-list { display: grid; gap: 10px; margin: 16px 0 22px; }
+    .option-btn { text-align: left; padding: 13px 15px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--charcoal); cursor: pointer; font: inherit; }
+    .option-btn.is-selected { border-color: var(--charcoal); outline: 2px solid var(--charcoal); }
+    .quiz-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .flag-box { border-left: 4px solid #9b2c2c; background: #fff5f5; color: #242321; padding: 14px 16px; border-radius: 6px; margin-bottom: 16px; }
+    .notice-box { background: var(--surface-beige, #f1ece4); border: 1px solid var(--border); padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; margin-top: 16px; }
+    .summary-list { padding-left: 18px; display: grid; gap: 6px; margin: 8px 0 16px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="./index.html" aria-label="The Glow Guide Beauty Home">
+        <span class="brand-wordmark">
+          <span class="brand-title">The Glow Guide</span>
+          <span class="brand-sub">beauty</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./hair.html">Hair</a>
+        <a href="./face.html">Face</a>
+        <a href="./body.html">Body</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="./index.html#newsletter">Subscribe</a>
+        <button id="menuOpenBtn" class="icon-btn menu-toggle" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <button id="menuCloseBtn" class="icon-btn" type="button" aria-label="Close menu" style="align-self:flex-end;">✕</button>
+    <a href="./index.html">Home</a>
+    <a href="./hair.html">Hair</a>
+    <a href="./face.html">Face</a>
+    <a href="./body.html">Body</a>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+  </aside>
+
+  <main class="quiz-wrap">
+    <div class="eyebrow">Interactive Assessment • No Account Required</div>
+    <h1>Guided Care Check-In</h1>
+    <p style="color: var(--muted);">Answers stay only in your current browser session and are not saved automatically.</p>
+
+    <div class="quiz-tabs" role="group" aria-label="Assessment categories">
+      <button class="quiz-tab" type="button" data-track="hair" aria-pressed="true">Hair Assessment</button>
+      <button class="quiz-tab" type="button" data-track="face" aria-pressed="false">Face Assessment</button>
+      <button class="quiz-tab" type="button" data-track="body" aria-pressed="false">Body Assessment</button>
+    </div>
+
+    <section id="quizMount" class="quiz-card" aria-live="polite"></section>
+
+    <div class="notice-box">
+      <strong>Non-diagnostic notice:</strong> This site provides educational, non-diagnostic information only and does not replace medical advice or diagnosis.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-title">The Glow Guide Beauty</div>
+          <p style="color: var(--muted); margin: 8px 0 0;">Simple, honest care for Hair, Face &amp; Body.</p>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Categories</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./hair.html" style="color:inherit; text-decoration:none;">Hair</a>
+            <a href="./face.html" style="color:inherit; text-decoration:none;">Face</a>
+            <a href="./body.html" style="color:inherit; text-decoration:none;">Body</a>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title" style="margin-bottom: 10px;">Editorial</div>
+          <div style="display:grid; gap:6px;">
+            <a href="./about.html" style="color:inherit; text-decoration:none;">About</a>
+            <a href="./contact.html" style="color:inherit; text-decoration:none;">Contact</a>
+            <a href="./privacy-policy.html" style="color:inherit; text-decoration:none;">Privacy Policy</a>
+            <a href="./terms-of-use.html" style="color:inherit; text-decoration:none;">Terms of Use</a>
+            <a href="./disclaimer.html" style="color:inherit; text-decoration:none;">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© The Glow Guide Beauty. All rights reserved.</span>
+        <span>Editorial Care Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assessment.js" defer></script>
+  <script src="./main.js" defer></script>
+</body>
+</html>
