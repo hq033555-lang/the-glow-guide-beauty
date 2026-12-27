@@ -6,7 +6,9 @@ HANDOFF NOTES FOR BUYER
 - Connect newsletter form to your email provider (Mailchimp / ConvertKit / Formspree)
 - Replace YOUR_WEB3FORMS_ACCESS_KEY in contact.html with your Web3Forms key (from web3forms.com)
 - Update contact email in privacy-policy.html and contact.html
-- Quiz answers are processed in browser and not stored on server
+- Interactive assessment quiz (quiz.html + assessment.js) is included in English with Hair, Face, and Body tracks, red-flag guidance, and hub deep links
+- Quiz answers are processed in-memory in the browser only (no accounts, persistence, or server storage)
+- Direct Quiz link (./quiz.html) is added in the mobile drawer (#mobileDrawer) across site pages without altering drawer IDs, styles, or main.js
 - After connecting your domain, find-and-replace https://theglowguidebeauty.com with your final domain across all 17 guide pages (canonical, og:url, og:image, twitter:image, and JSON-LD schema URLs)
 - SEO basics are included on all 17 guide pages: meta descriptions, canonical tags, Open Graph tags, Twitter cards, and JSON-LD structured data (Article + FAQPage schema)
 - Social preview images (1200x630) are stored in assets/ (og-body.jpg, og-face.jpg, og-hair.jpg)
