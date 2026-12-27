@@ -8,13 +8,13 @@
       hubHref: "./hair.html",
       hubLabel: "Explore Hair Guides",
       questions: [
-        { id: "duration", q: "1. Hair fall kab se ho raha hai?", options: ["Less than 4 weeks", "1–3 months", "3–6 months", "More than 6 months"] },
-        { id: "onset", q: "2. Hair fall gradual hai ya sudden?", options: ["Gradual thinning", "Noticeable sudden increase", "Fluctuating / seasonal"] },
-        { id: "scalp", q: "3. Kya scalp par itching ya irritation hai?", options: ["No irritation", "Mild dryness or flaking", "Persistent itching, redness, or tenderness"] },
-        { id: "triggers", q: "4. Kya recently illness, stress ya major lifestyle change hua?", options: ["Yes, within last 3–4 months", "Ongoing high stress / sleep shift", "No obvious change"] },
-        { id: "products", q: "5. Kya hair products change kiye hain?", options: ["Yes, new shampoo/actives/dye", "Frequent heat or tight styling", "No recent product change"] },
-        { id: "family", q: "6. Kya family history mein hair loss hai?", options: ["Yes (one or both sides)", "Not sure", "No known family pattern"] },
-        { id: "symptoms", q: "7. Kya hair fall ke saath other symptoms bhi hain?", options: ["None noticed", "Patchy spots, scarring, or oozing/pain", "Fatigue or broader changes"] }
+        { id: "duration", q: "1. How long have you noticed hair shedding?", options: ["Less than 4 weeks", "1–3 months", "3–6 months", "More than 6 months"] },
+        { id: "onset", q: "2. Has the shedding been gradual or sudden?", options: ["Gradual thinning", "Noticeable sudden increase", "Fluctuating / seasonal"] },
+        { id: "scalp", q: "3. Do you have any scalp irritation or discomfort?", options: ["No irritation", "Mild dryness or flaking", "Persistent itching, redness, or tenderness"] },
+        { id: "triggers", q: "4. Have you had a recent illness, stress, or lifestyle shift?", options: ["Yes, within last 3–4 months", "Ongoing high stress / sleep shift", "No obvious change"] },
+        { id: "products", q: "5. Have you changed your hair products or styling routine?", options: ["Yes, new shampoo/actives/dye", "Frequent heat or tight styling", "No recent product change"] },
+        { id: "family", q: "6. Is there a family history of hair loss?", options: ["Yes (one or both sides)", "Not sure", "No known family pattern"] },
+        { id: "symptoms", q: "7. Have you noticed any other symptoms alongside shedding?", options: ["None noticed", "Patchy spots, scarring, or oozing/pain", "Fatigue or broader changes"] }
       ],
       factors: "Shedding duration, recent illness or stress, styling friction, and family patterns can overlap.",
       careNote: "Keep cleansing gentle, reduce high-heat or tight tension styling, and patch-test new scalp products.",
@@ -25,11 +25,11 @@
       hubHref: "./face.html",
       hubLabel: "Explore Face Guides",
       questions: [
-        { id: "concern", q: "1. Main concern kya hai?", options: ["Breakouts / congestion", "Dryness / tightness", "Dark spots / uneven tone", "Redness / sensitivity"] },
-        { id: "duration", q: "2. Yeh pattern kab se chal raha hai?", options: ["Under 2 weeks", "2–8 weeks", "Several months"] },
-        { id: "routine", q: "3. Kya recently naye actives ya exfoliants add kiye?", options: ["Yes, multiple actives", "One new product", "No recent change"] },
-        { id: "spf", q: "4. Daily broad-spectrum sunscreen use hota hai?", options: ["Most days", "Occasionally", "Rarely / never"] },
-        { id: "redflag", q: "5. Kya severe burning, swelling, blisters, ya crusting hai?", options: ["No", "Mild stinging only", "Yes, noticeable swelling/pain/oozing"] }
+        { id: "concern", q: "1. What is your main concern right now?", options: ["Breakouts / congestion", "Dryness / tightness", "Dark spots / uneven tone", "Redness / sensitivity"] },
+        { id: "duration", q: "2. How long has this pattern been going on?", options: ["Under 2 weeks", "2–8 weeks", "Several months"] },
+        { id: "routine", q: "3. Have you recently added new actives or exfoliants?", options: ["Yes, multiple actives", "One new product", "No recent change"] },
+        { id: "spf", q: "4. Do you use a daily broad-spectrum sunscreen?", options: ["Most days", "Occasionally", "Rarely / never"] },
+        { id: "redflag", q: "5. Do you have severe burning, swelling, blisters, or crusting?", options: ["No", "Mild stinging only", "Yes, noticeable swelling/pain/oozing"] }
       ],
       factors: "Active layering, climate shifts, barrier irritation, and UV exposure often interact.",
       careNote: "Prioritize mild cleansing, daily sunscreen as tolerated, and introducing one new product at a time.",
@@ -40,10 +40,10 @@
       hubHref: "./body.html",
       hubLabel: "Explore Body Guides",
       questions: [
-        { id: "zone", q: "1. Kis area par focus karna hai?", options: ["Back / chest / shoulders", "Arms / thighs (bumps)", "Shins / elbows (dryness)", "Underarms / friction zones"] },
-        { id: "friction", q: "2. Sweat, tight clothing, ya shaving/waxing ka role hai?", options: ["Yes, frequent friction/shaving", "Mostly seasonal dryness", "Unsure"] },
-        { id: "postcare", q: "3. Shower ke baad moisturizer lagate hain?", options: ["Usually within minutes", "Sometimes", "Rarely"] },
-        { id: "redflag", q: "4. Kya deep pain, pus, spreading warmth, ya fever-like signs hain?", options: ["No", "Mild itch only", "Yes"] }
+        { id: "zone", q: "1. Which area do you want to focus on?", options: ["Back / chest / shoulders", "Arms / thighs (bumps)", "Shins / elbows (dryness)", "Underarms / friction zones"] },
+        { id: "friction", q: "2. Do sweat, tight clothing, or shaving/waxing play a role?", options: ["Yes, frequent friction/shaving", "Mostly seasonal dryness", "Unsure"] },
+        { id: "postcare", q: "3. Do you apply moisturizer after showering?", options: ["Usually within minutes", "Sometimes", "Rarely"] },
+        { id: "redflag", q: "4. Are there signs of deep pain, pus, spreading warmth, or fever?", options: ["No", "Mild itch only", "Yes"] }
       ],
       factors: "Sweat, friction from clothing or hair removal, and post-shower moisture timing commonly play a role.",
       careNote: "Rinse after heavy workouts, choose breathable fabrics, and apply moisturizer on damp skin.",
