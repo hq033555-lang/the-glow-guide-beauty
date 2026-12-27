@@ -12,7 +12,9 @@
   }
 
   function optLabel(opt) {
-    return typeof opt === "string" ? opt : opt.label;
+    if (typeof opt === "string") return opt;
+    if (opt && typeof opt === "object" && "label" in opt) return String(opt.label ?? "");
+    return "";
   }
 
   function isRedFlagOption(opt) {
@@ -119,7 +121,8 @@
       const flagged = hasRedFlag(state.track, state.answers);
       const summaryItems = cfg.questions
         .map((item) => {
-          const answer = state.answers[item.id] ?? "Not answered";
+          const rawAnswer = state.answers[item.id];
+          const answer = rawAnswer == null || rawAnswer === "" ? "Not answered" : String(rawAnswer);
           return `<li><strong>${escapeHtml(item.q)}</strong> ${escapeHtml(answer)}</li>`;
         })
         .join("");
@@ -174,7 +177,7 @@
 
     mount.querySelectorAll(".option-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.answers[item.id] = btn.dataset.opt;
+        state.answers[item.id] = String(btn.dataset.opt ?? "");
         render();
       });
     });
