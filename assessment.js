@@ -2,6 +2,15 @@
   if (window.ggAssessmentBound) return;
   window.ggAssessmentBound = true;
 
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   const TRACKS = {
     hair: {
       title: "Hair Fall Assessment",
@@ -73,11 +82,14 @@
     if (state.showResults) {
       const flagged = hasRedFlag(state.track, state.answers);
       const summaryItems = cfg.questions
-        .map((item) => `<li><strong>${item.q}</strong> ${state.answers[item.id] || "Not answered"}</li>`)
+        .map((item) => {
+          const answer = state.answers[item.id] ?? "Not answered";
+          return `<li><strong>${escapeHtml(item.q)}</strong> ${escapeHtml(answer)}</li>`;
+        })
         .join("");
 
       mount.innerHTML = `
-        <h2>${cfg.title} — Summary</h2>
+        <h2>${escapeHtml(cfg.title)} — Summary</h2>
         ${flagged ? `
           <div class="flag-box">
             <strong>Priority medical check recommended:</strong> Your selected symptoms include signs (such as patchy loss, pain, oozing, or swelling) that warrant prompt evaluation by a licensed dermatologist or clinician.
@@ -85,12 +97,12 @@
         ` : ""}
         <p><strong>Your answers (session summary):</strong></p>
         <ul class="summary-list">${summaryItems}</ul>
-        <p><strong>Possible contributing factors (not a diagnosis):</strong> ${cfg.factors}</p>
-        <p><strong>General care guidance:</strong> ${cfg.careNote} Review the <a href="${cfg.hubHref}">${cfg.hubLabel}</a>.</p>
-        <p><strong>When to seek medical advice &amp; follow-up:</strong> ${cfg.followUp} Any lab or diagnostic tests should be decided by a clinician based on your exam and symptoms—not run automatically.</p>
+        <p><strong>Possible contributing factors (not a diagnosis):</strong> ${escapeHtml(cfg.factors)}</p>
+        <p><strong>General care guidance:</strong> ${escapeHtml(cfg.careNote)} Review the <a href="${escapeHtml(cfg.hubHref)}">${escapeHtml(cfg.hubLabel)}</a>.</p>
+        <p><strong>When to seek medical advice &amp; follow-up:</strong> ${escapeHtml(cfg.followUp)} Any lab or diagnostic tests should be decided by a clinician based on your exam and symptoms—not run automatically.</p>
         <div class="quiz-actions" style="margin-top:20px;">
           <button id="retakeBtn" class="btn-primary" type="button">Retake Assessment</button>
-          <a class="topic-link" href="${cfg.hubHref}">${cfg.hubLabel} →</a>
+          <a class="topic-link" href="${escapeHtml(cfg.hubHref)}">${escapeHtml(cfg.hubLabel)} →</a>
         </div>
       `;
       document.getElementById("retakeBtn")?.addEventListener("click", () => {
@@ -107,13 +119,15 @@
     const chosen = state.answers[item.id];
 
     mount.innerHTML = `
-      <div class="eyebrow">${cfg.title} • Step ${state.index + 1} of ${total}</div>
+      <div class="eyebrow">${escapeHtml(cfg.title)} • Step ${state.index + 1} of ${total}</div>
       <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <h2 style="margin-top:0;">${item.q}</h2>
+      <h2 style="margin-top:0;">${escapeHtml(item.q)}</h2>
       <div class="option-list">
-        ${item.options.map((opt) => `
-          <button type="button" class="option-btn ${chosen === opt ? "is-selected" : ""}" data-opt="${opt.replace(/"/g, "&quot;")}">${opt}</button>
-        `).join("")}
+        ${item.options.map((opt) => {
+          const safeOpt = escapeHtml(opt);
+          const isSelected = chosen === opt ? "is-selected" : "";
+          return `<button type="button" class="option-btn ${isSelected}" data-opt="${safeOpt}">${safeOpt}</button>`;
+        }).join("")}
       </div>
       <div class="quiz-actions">
         <button id="backBtn" class="quiz-tab" type="button" ${state.index === 0 ? "disabled" : ""}>Back</button>
