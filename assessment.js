@@ -15,7 +15,10 @@
         { id: "products", q: "5. Kya hair products change kiye hain?", options: ["Yes, new shampoo/actives/dye", "Frequent heat or tight styling", "No recent product change"] },
         { id: "family", q: "6. Kya family history mein hair loss hai?", options: ["Yes (one or both sides)", "Not sure", "No known family pattern"] },
         { id: "symptoms", q: "7. Kya hair fall ke saath other symptoms bhi hain?", options: ["None noticed", "Patchy spots, scarring, or oozing/pain", "Fatigue or broader changes"] }
-      ]
+      ],
+      factors: "Shedding duration, recent illness or stress, styling friction, and family patterns can overlap.",
+      careNote: "Keep cleansing gentle, reduce high-heat or tight tension styling, and patch-test new scalp products.",
+      followUp: "Seek prompt care if you notice patchy loss, scarring, pain, or oozing; otherwise track changes for a few weeks and discuss targeted evaluation with a clinician if needed."
     },
     face: {
       title: "Face & Barrier Assessment",
@@ -27,7 +30,10 @@
         { id: "routine", q: "3. Kya recently naye actives ya exfoliants add kiye?", options: ["Yes, multiple actives", "One new product", "No recent change"] },
         { id: "spf", q: "4. Daily broad-spectrum sunscreen use hota hai?", options: ["Most days", "Occasionally", "Rarely / never"] },
         { id: "redflag", q: "5. Kya severe burning, swelling, blisters, ya crusting hai?", options: ["No", "Mild stinging only", "Yes, noticeable swelling/pain/oozing"] }
-      ]
+      ],
+      factors: "Active layering, climate shifts, barrier irritation, and UV exposure often interact.",
+      careNote: "Prioritize mild cleansing, daily sunscreen as tolerated, and introducing one new product at a time.",
+      followUp: "Get urgent evaluation for severe swelling, blistering, crusting, or spreading pain; review persistent breakouts or sensitivity with a dermatologist."
     },
     body: {
       title: "Body & Texture Assessment",
@@ -38,9 +44,13 @@
         { id: "friction", q: "2. Sweat, tight clothing, ya shaving/waxing ka role hai?", options: ["Yes, frequent friction/shaving", "Mostly seasonal dryness", "Unsure"] },
         { id: "postcare", q: "3. Shower ke baad moisturizer lagate hain?", options: ["Usually within minutes", "Sometimes", "Rarely"] },
         { id: "redflag", q: "4. Kya deep pain, pus, spreading warmth, ya fever-like signs hain?", options: ["No", "Mild itch only", "Yes"] }
-      ]
+      ],
+      factors: "Sweat, friction from clothing or hair removal, and post-shower moisture timing commonly play a role.",
+      careNote: "Rinse after heavy workouts, choose breathable fabrics, and apply moisturizer on damp skin.",
+      followUp: "Seek prompt medical care for deep pain, pus, spreading warmth, or fever-like symptoms; otherwise adjust routine gradually and monitor."
     }
   };
+
   const params = new URLSearchParams(window.location.search);
   const requestedTrack = params.get("track");
   const initialTrack = TRACKS[requestedTrack] ? requestedTrack : "hair";
@@ -75,9 +85,9 @@
         ` : ""}
         <p><strong>Your answers (session summary):</strong></p>
         <ul class="summary-list">${summaryItems}</ul>
-        <p><strong>Possible contributing factors (not a diagnosis):</strong> Timing, recent routine or active shifts, friction/styling habits, and individual baseline factors can all overlap.</p>
-        <p><strong>General care guidance:</strong> Keep routines gentle, avoid stacking strong actives at once, patch-test new formulas, and review the <a href="${cfg.hubHref}">${cfg.hubLabel}</a>.</p>
-        <p><strong>When to seek medical advice &amp; follow-up:</strong> Book a clinician visit if changes persist, worsen, or feel unusual. Any lab or diagnostic tests should be decided by a clinician based on your exam and symptoms—not run automatically.</p>
+        <p><strong>Possible contributing factors (not a diagnosis):</strong> ${cfg.factors}</p>
+        <p><strong>General care guidance:</strong> ${cfg.careNote} Review the <a href="${cfg.hubHref}">${cfg.hubLabel}</a>.</p>
+        <p><strong>When to seek medical advice &amp; follow-up:</strong> ${cfg.followUp} Any lab or diagnostic tests should be decided by a clinician based on your exam and symptoms—not run automatically.</p>
         <div class="quiz-actions" style="margin-top:20px;">
           <button id="retakeBtn" class="btn-primary" type="button">Retake Assessment</button>
           <a class="topic-link" href="${cfg.hubHref}">${cfg.hubLabel} →</a>
@@ -137,6 +147,7 @@
   }
 
   document.querySelectorAll(".quiz-tab[data-track]").forEach((tab) => {
+    tab.setAttribute("aria-pressed", tab.dataset.track === state.track ? "true" : "false");
     tab.addEventListener("click", () => {
       state.track = tab.dataset.track;
       state.index = 0;
